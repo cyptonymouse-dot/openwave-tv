@@ -1,20 +1,20 @@
-# Live configuration status (14 Nov 2026)
+# OpenWave TV — Global Favourites
 
-- The Supabase project `openwave-tv` is created in `ap-south-1` and reports ACTIVE_HEALTHY.
-- The SQL schema and RLS policies are installed and security advisors reported no warnings.
-- `cloud-config.js` has been connected using the public publishable key. **Do not replace it with a secret key.**
-- **One step remains:** create an administrator through [Authentication → Users](https://supabase.com/dashboard/project/xfculbeozbyhaluywala/auth/users). Once created, its UUID can be granted membership in `public.openwave_admins` by an authenticated database administrator. Never publish a user's email or password in the repository.
-- The public Global Favourites list is currently empty until the admin publishes the first channel.
+**My Favourites** stays in the current browser. **Global Favourites** is a public list. Only signed-in accounts listed in `public.openwave_admins` can publish, edit or remove entries.
 
----
+The hosted project has an administrator. The instructions below cover recovery and new deployments. Keep account identifiers and passwords out of this repository.
 
-# OpenWave TV — Global Favourites setup
+## Recover an administrator password
 
-OpenWave TV now has **My Favourites** (browser-local) and **Global Favourites** (shared worldwide).
+1. Open **Admin sign in** and select **Forgot password?** Enter the email used for the OpenWave TV app account.
+2. Open the most recent recovery email once. Check that the reset page shows your account, set a new password and return to the player. Never forward a recovery link.
+3. Choose **Admin sign in** and sign in with the new password. Resetting a password preserves membership and does not publish any private favourites.
 
-The feature is installed in the website but stays inactive until a Supabase project is configured. Existing channels and personal favourites continue to work.
+For GitHub Pages, use `https://cyptonymouse-dot.github.io/openwave-tv/` as the Supabase Auth Site URL and allow the exact redirect `https://cyptonymouse-dot.github.io/openwave-tv/reset-password.html`. Use the default Supabase confirmation URL in the recovery template. The standalone page handles implicit email recovery. It discards the fragment, validates the session with Auth and never writes a recovery token to local storage. If moving to another project, also change the allowed Supabase origin in the reset page's Content Security Policy.
 
-## Configure securely
+If a link is already used or expired, request a new email. If Supabase rate-limits requests, wait before retrying.
+
+## Configure a new deployment
 
 1. Create a Supabase project at https://supabase.com/dashboard
 2. In the **SQL Editor**, run `supabase/openwave-global-favourites.sql`.
@@ -39,7 +39,7 @@ The feature is installed in the website but stays inactive until a Supabase proj
 - Public visitors have read-only access to `public.openwave_global_channels`.
 - A local favourite never gets published automatically.
 - The admin session is stored by the browser; the password is not stored by OpenWave TV.
-- The Global Favourites feed reads the Supabase database on refresh / opening the tab.
+- The player reads the public list on load and when visitors choose **Refresh global**.
 - `cloud-config.js` contains **public browser credentials only**; no database password or service_role key.
 - The app is static and hosted via GitHub Pages; Supabase is responsible for authentication and shared data.
 - Stream licensing, regional restrictions and playback compatibility remain the broadcaster's responsibility.
