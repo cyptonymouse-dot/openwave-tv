@@ -195,13 +195,37 @@ button:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible
   .filter select{padding-left:65px;padding-right:22px}
   .filter svg{right:5px}
 }
-</style></head><body><div class="shell"><header class="top"><div class="brand">◉ Open<span>Wave</span> TV<small>Public live TV, cartoons, movies & documentaries</small></div><div class="actions"><button class="btn" id="installBtn" hidden>⬇ Install app</button><button class="btn" id="refreshBtn">↻ Refresh</button><button class="btn primary" id="addBtn">＋ Add playlist / stream</button></div></header><main class="layout"><section><div class="panel"><div class="player-frame"><video id="video" controls playsinline crossorigin="anonymous"></video><div id="placeholder" class="placeholder"><strong>◉ OpenWave TV</strong>Select a channel to start watching</div></div><div class="player-meta"><div class="playing"><div><div class="eyebrow">LIVE STREAM</div><h2 id="playingTitle">Choose a channel</h2><div id="playingSub" class="muted">Browse the directory to get started</div></div><button class="btn small" id="favCurrent" title="Favourite current channel">☆ Favourite</button></div>
+/* Keep recovery actions next to the playback status, including on phones. */
+#playerActions:not([hidden]),#recovery:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#playerActions:not([hidden]){margin-top:10px}
+#playerActions .btn{font-size:13px;min-height:44px;padding:10px 14px;font-weight:650}
+#playerActions .vlc-launch,#downloadVlc{border-color:#387574;background:#103537;color:#8bf6e6;text-decoration:none;text-align:center}
+#playerActions .btn:hover{border-color:var(--cyan);background:#1d3450}
+#playerActions a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+#playStatus.error{color:#ff9eac}
+#sources .source-tag{flex:none}
+#sources .source-item{min-width:0}
+@media(max-width:520px){
+  #playerActions .btn{flex:1 0 auto}
+  #recovery{flex:1 0 100%;min-width:0}
+  #sources button{min-height:44px}
+}
+</style></head><body><div class="shell"><header class="top"><div class="brand">◉ Open<span>Wave</span> TV<small>Public live TV, cartoons, movies & documentaries</small></div><div class="actions"><button class="btn" id="installBtn" hidden>⬇ Install app</button><button class="btn" id="refreshBtn">↻ Refresh</button><button class="btn primary" id="addBtn">＋ Add playlist / stream</button></div></header><main class="layout"><section><div class="panel"><div class="player-frame"><video id="video" controls playsinline></video><div id="placeholder" class="placeholder"><strong>◉ OpenWave TV</strong>Select a channel to start watching</div></div><div class="player-meta"><div class="playing"><div><div class="eyebrow">LIVE STREAM</div><h2 id="playingTitle">Choose a channel</h2><div id="playingSub" class="muted">Browse the directory to get started</div></div><button class="btn small" id="favCurrent" title="Favourite current channel">☆ Favourite</button></div>
 <div id="globalPublishing" role="group" aria-label="Global Favourites publishing" tabindex="-1" hidden>
   <button type="button" class="btn" id="publishGlobal" aria-describedby="publishHint" disabled>🌍 Publish globally</button>
   <button type="button" class="btn" id="removeGlobal" hidden>Remove global listing</button>
   <span id="publishHint" class="muted" role="status"></span>
 </div>
-<div id="playStatus" class="status"></div><div class="mobile-quick-tools"><button type="button" class="btn primary" id="mobileFullscreen">⛶ Fullscreen</button><button type="button" class="btn" id="mobileNextSource">⇄ Next source</button></div><details class="mobile-tools-collapse"><summary>⚙ More playback options</summary><div class="player-tools"><label class="auto-switch"><input type="checkbox" id="autoNext" checked> Auto-try next link</label><button class="btn small" id="nextSource">⇄ Try next source</button><button class="btn small" id="copyUrl">Copy stream URL</button><button class="btn small" id="external">Open stream URL</button><button class="btn small" id="vlcCurrent" title="Download an M3U file for VLC">▶ Open in VLC (.m3u)</button><button class="btn small" id="vlcAll" title="Export all links for this channel as a VLC playlist">⇩ All links for VLC</button><button class="btn small" id="fullScreen">⛶ Fullscreen</button></div></details><details class="source-panel"><summary>Channel stream links <span id="sourceCount" class="muted"></span></summary><div id="sources" class="source-list"><div class="muted">Select a channel first.</div></div><form id="sourceForm" class="source-form"><input id="sourceInput" type="url" placeholder="Add alternative https://...m3u8 URL" required><button class="btn small" type="submit">Add link</button></form></details><div class="note" id="vlcHelp"><strong>VLC fallback:</strong> If browser playback fails, click <strong>Open in VLC (.m3u)</strong>, then open the downloaded playlist with VLC. For multiple stream URLs, choose <strong>All links for VLC</strong>. VLC must be installed; it opens as a separate app and may play formats blocked by browsers. It cannot repair offline, expired, paywalled or geo-restricted streams.</div><div class="note" id="natureExtra" hidden><strong>Wildlife & science viewing:</strong> Browse the free nature, outdoor, education and documentary feeds below. For an official free wildlife documentary service, <a href="https://www.earthtouch.tv/home/" target="_blank" rel="noopener noreferrer" style="color:#a8c7ff">visit Earth Touch TV ↗</a> (availability varies by platform and country). <strong>Discovery Channel and Animal Planet</strong> are not included as free channels unless an authorized stream becomes available.</div><div class="note" id="movieExtra" hidden><strong>Prefer a movie you can choose yourself?</strong> <a href="https://watch.plex.tv/" target="_blank" rel="noopener noreferrer" style="color:#a8c7ff">Browse free on-demand movies on Plex ↗</a>. Plex opens in its own official player; titles and availability vary by country. These IPTV feeds are live channels, not on-demand movies.</div><div class="note">Streams are provided by independent broadcasters. Playback depends on availability, region restrictions, browser support, and CORS. Automatic source switching tries each available URL once when a link fails, but cannot bypass broadcaster restrictions. Use streams you are authorized to watch. Adult-labelled channels are filtered by name/category, but automatic filtering cannot guarantee that all programming is age-appropriate. Review channels before children watch.</div></div></div></section><aside class="panel directory" aria-labelledby="explore">
+<div id="playStatus" class="status" role="status" aria-live="polite"></div>
+<div id="playerActions" hidden>
+  <a id="launchVlc" class="btn vlc-launch" hidden>Open in VLC ↗</a>
+  <div id="recovery" hidden>
+    <button class="btn" type="button" id="retryLink">↻ Retry</button>
+    <button class="btn" type="button" id="tryOther">Try next link</button>
+    <button class="btn" type="button" id="downloadVlc">↓ VLC playlist (.m3u)</button>
+  </div>
+</div>
+<div class="mobile-quick-tools"><button type="button" class="btn primary" id="mobileFullscreen">⛶ Fullscreen</button><button type="button" class="btn" id="mobileNextSource">⇄ Next source</button></div><details class="mobile-tools-collapse"><summary>⚙ More playback options</summary><div class="player-tools"><label class="auto-switch"><input type="checkbox" id="autoNext" checked> Auto-try next link</label><button class="btn small" id="nextSource">⇄ Try next source</button><button class="btn small" id="copyUrl">Copy stream URL</button><button class="btn small" id="external">Open stream URL</button><button class="btn small" id="vlcCurrent" title="Download the current stream as a VLC playlist">↓ VLC playlist (.m3u)</button><button class="btn small" id="vlcAll" title="Export all links for this channel as a VLC playlist">⇩ All links for VLC</button><button class="btn small" id="fullScreen">⛶ Fullscreen</button></div></details><details class="source-panel"><summary>Channel stream links <span id="sourceCount" class="muted"></span></summary><div id="sources" class="source-list"><div class="muted">Select a channel first.</div></div><form id="sourceForm" class="source-form"><input id="sourceInput" type="url" placeholder="Add alternative https://...m3u8 URL" required><button class="btn small" type="submit">Add link</button></form></details><div class="note" id="vlcHelp"><strong>Using VLC</strong> &nbsp;Open a downloaded .m3u playlist in VLC Media Player. On compatible Android devices, tap Open in VLC to launch the app. Use the playlist download for streams that include VLC options.</div><div class="note" id="natureExtra" hidden><strong>Wildlife & science viewing:</strong> Browse the free nature, outdoor, education and documentary feeds below. For an official free wildlife documentary service, <a href="https://www.earthtouch.tv/home/" target="_blank" rel="noopener noreferrer" style="color:#a8c7ff">visit Earth Touch TV ↗</a> (availability varies by platform and country). <strong>Discovery Channel and Animal Planet</strong> are not included as free channels unless an authorized stream becomes available.</div><div class="note" id="movieExtra" hidden><strong>Prefer a movie you can choose yourself?</strong> <a href="https://watch.plex.tv/" target="_blank" rel="noopener noreferrer" style="color:#a8c7ff">Browse free on-demand movies on Plex ↗</a>. Plex opens in its own official player; titles and availability vary by country. These IPTV feeds are live channels, not on-demand movies.</div><div class="note">Streams are provided by independent broadcasters. Playback depends on availability, region restrictions, browser support, and CORS. Automatic source switching tries each available URL once when a link fails, but cannot bypass broadcaster restrictions. Use streams you are authorized to watch. Adult-labelled channels are filtered by name/category, but automatic filtering cannot guarantee that all programming is age-appropriate. Review channels before children watch.</div></div></div></section><aside class="panel directory" aria-labelledby="explore">
   <div class="directory-head">
     <div class="section-head">
       <h3 id="explore">Explore channels</h3>
@@ -251,8 +275,7 @@ installButton.addEventListener('click',async()=>{if(!deferredInstallPrompt)retur
 if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Offline shell unavailable',err)))}
 
 const $=id=>document.getElementById(id), STORE='openwave_v1', DEFAULT='lk';
-let state={favorites:[],alternates:{},customChannels:[],customPlaylists:[],region:DEFAULT,tab:'all',autoNext:true},catalog=[],current=null,sourceIndex=0,hls=null,visible=[],pageSize=160;
-let attemptId=0,attempted=new Set(),startupTimer=null,hasPlayed=false,failedSources=new Set();
+let state={favorites:[],alternates:{},customChannels:[],customPlaylists:[],region:DEFAULT,tab:'all',autoNext:true},catalog=[],current=null,playback=null,visible=[],pageSize=160;
 let globalChannels=[],cloudSession=null,isGlobalAdmin=false;
 const cloudConfig=window.OPENWAVE_CLOUD||{};
 const cloudReady=String(cloudConfig.url||'').startsWith('https://') && String(cloudConfig.anonKey||'').length>15;
@@ -355,12 +378,75 @@ try{state={...state,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch{};
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){status('Browser storage is full.','error')}};
 function status(m,type=''){const el=$('loadStatus');el.textContent=m;el.className='status '+(type==='error'?'error':'');}
 function playStatus(m,type=''){const el=$('playStatus');el.textContent=m;el.className='status '+(type==='error'?'error':'')}
-const clean=u=>/^https?:\/\//i.test(u||'')?u.trim():'';
-function parseM3U(text,origin='Public playlist',code=''){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/),out=[];let meta=null,headers=[];for(let raw of lines){let line=raw.trim();if(line.startsWith('#EXTINF:')){let fields={};for(const m of line.matchAll(/([\w-]+)="([^"]*)"/g))fields[m[1]]=m[2];let name=line.substring(line.lastIndexOf(',')+1).trim()||fields['tvg-id']||'Unnamed channel';meta={name,id:fields['tvg-id']||'',logo:fields['tvg-logo']||'',group:fields['group-title']||'General',country:code,source:origin};headers=[];}else if(line.startsWith('#EXTVLCOPT:')||line.startsWith('#EXTHTTP:')){headers.push(line)}else if(line&&!line.startsWith('#')){let url=clean(line);if(url){out.push({...meta||{name:'Unnamed channel',id:'',logo:'',group:'General',country:code,source:origin},url});}meta=null;headers=[];}}return out}
+// Keep a single, validated URL per M3U line. Never treat playlist data as code.
+function clean(value) {
+  if (typeof value !== 'string') return '';
+  const input=value.trim();
+  if (!/^https?:\/\//i.test(input) || /[\x00-\x1f\x7f\u0085\u2028\u2029\\]/.test(input)) return '';
+  try {
+    const url=new URL(input);
+    if (!url.hostname || url.username || url.password) return '';
+    return input;
+  } catch { return ''; }
+}
+
+// VLC-only metadata, scoped to a single URL. Discard cookies, commands and unknown directives.
+function vlcOption(line) {
+  if (typeof line!=='string' || line.length>512 || /[^\x20-\x7e]|%0[ad]/i.test(line)) return '';
+  const option=line.match(/^#EXTVLCOPT:(http-user-agent|http-referrer|network-caching)=(.+)$/i);
+  if (!option) return '';
+  const key=option[1].toLowerCase(), value=option[2].trim();
+  if (key==='http-user-agent' && !/^[A-Za-z0-9][A-Za-z0-9 ._()/;,:+\-]{0,255}$/.test(value)) return '';
+  if (key==='http-referrer' && (!clean(value) || /[?#\s"<>]/.test(value))) return '';
+  if (key==='network-caching' && (!/^\d{3,4}$/.test(value) || +value<100 || +value>5000)) return '';
+  return '#EXTVLCOPT:'+key+'='+value;
+}
+
+function parseM3U(text, origin='Public playlist', code='') {
+  const rows=[];
+  let meta=null, options=new Map();
+  for (const raw of text.replace(/^\uFEFF/,'').split(/\r?\n/)) {
+    const line=raw.trim();
+    if (line.startsWith('#EXTINF:')) {
+      const fields=Object.fromEntries([...line.matchAll(/([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
+      const name=line.slice(line.lastIndexOf(',')+1).trim() || fields['tvg-id'] || 'Unnamed channel';
+      meta={name,id:fields['tvg-id']||'',logo:fields['tvg-logo']||'',group:fields['group-title']||'General'};
+      options.clear();
+    } else if (/^#EXTVLCOPT:/i.test(line)) {
+      const safe=vlcOption(line);
+      if (safe) options.set(safe.split('=')[0],safe);
+    } else if (line && !line.startsWith('#')) {
+      const url=clean(line);
+      if (url) {
+        const row={...(meta||{name:'Unnamed channel',id:'',logo:'',group:'General'}),country:code,source:origin,url};
+        if (options.size) row.vlc=[...options.values()];
+        rows.push(row);
+      }
+      meta=null;
+      options.clear();
+    }
+  }
+  return rows;
+}
 function channelKey(c){return (c.id?'id:'+c.id:'name:'+c.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-'))+'|'+(c.country||'')}
 const adultPattern=/(?:^|[^a-z0-9])(?:adult|xxx|porn|porno|pornography|erotic|erotica|sex|sexy|18\+|18plus|nsfw|playboy|hustler|brazzers|penthouse|redlight|red light|babes|nude|nudity)(?:$|[^a-z0-9])/i;
 function safeRows(rows){return rows.filter(c=>!adultPattern.test([c.name,c.id,c.group].join(' ')))}
-function groupChannels(rows){const map=new Map();for(const row of rows){if(!row.url)continue;let key=channelKey(row),item=map.get(key);if(!item){item={...row,key,urls:[]};map.set(key,item)}if(!item.urls.includes(row.url))item.urls.push(row.url);if(!item.logo&&row.logo)item.logo=row.logo}return [...map.values()]}
+function groupChannels(rows) {
+  const map=new Map();
+  for (const row of rows) {
+    if (!row.url) continue;
+    const key=channelKey(row);
+    let item=map.get(key);
+    if (!item) {
+      item={...row,key,urls:[],optionsByUrl:new Map()};
+      map.set(key,item);
+    }
+    if (!item.urls.includes(row.url)) item.urls.push(row.url);
+    if (Array.isArray(row.vlc)) item.optionsByUrl.set(row.url,row.vlc);
+    if (!item.logo && row.logo) item.logo=row.logo;
+  }
+  return [...map.values()];
+}
 // Keep the old playlist IDs and channel keys so existing browser data remains usable.
 const sections = {
   live: {
@@ -481,7 +567,9 @@ function chooseFeed(region) {
   loadRegion(region);
 }
 
-function customGroup() { return groupChannels(safeRows(state.customChannels || [])); }
+function customGroup() {
+  return groupChannels(safeRows(state.customChannels || [])).map(c=>({...c,imported:true}));
+}
 
 // Resolve locally starred keys across sections without downloading extra playlists.
 function rememberStars(rows) {
@@ -568,42 +656,458 @@ function toggleFav(c){
   save();updateFavButton();render();
 }
 function updateFavButton(){$('favCurrent').textContent=current&&state.favorites.includes(current.key)?'★ Favourited':'☆ Favourite'}
-function sourcesFor(c){return [...new Set([...(state.alternates[c.key]||[]),...c.urls])].filter(clean)}
-function selectChannel(c){current=c;sourceIndex=0;attempted.clear();failedSources.clear();$('playingTitle').textContent=c.name;$('playingSub').textContent=(c.country||'Worldwide').toUpperCase()+' · '+(c.group||'General').split(';').join(' · ');updateFavButton();showAdminControls();playCurrent();render()}
-function updateSources(){const wrap=$('sources');wrap.replaceChildren();if(!current){wrap.textContent='Select a channel first.';return}let arr=sourcesFor(current);$('sourceCount').textContent='('+arr.length+')';arr.forEach((url,i)=>{let el=document.createElement('div');el.className='source-item'+(i===sourceIndex?' active':'');let label=document.createElement('span');label.className='source-tag';label.textContent=failedSources.has(url)?'✕ FAILED':i===sourceIndex?'● ACTIVE':'LINK '+(i+1);if(failedSources.has(url))label.style.color='var(--red)';let txt=document.createElement('span');txt.className='source-url';txt.title=url;txt.textContent=url;let go=document.createElement('button');go.className='btn small';go.textContent='Play';go.onclick=()=>{attempted.clear();failedSources.delete(url);sourceIndex=i;playCurrent()};el.append(label,txt,go);wrap.append(el)})}
-function destroyHls(){if(startupTimer){clearTimeout(startupTimer);startupTimer=null}if(hls){const old=hls;hls=null;old.destroy()}const v=$('video');v.pause();v.removeAttribute('src');v.load()}
-function sourceFailed(reason,id){if(id!==attemptId||!current)return;const urls=sourcesFor(current),failed=urls[sourceIndex];if(failed)failedSources.add(failed);if(startupTimer){clearTimeout(startupTimer);startupTimer=null}if(state.autoNext){const next=urls.findIndex((u,i)=>i!==sourceIndex&&!attempted.has(u));if(next>=0){playStatus('Link '+(sourceIndex+1)+' failed ('+reason+'). Trying link '+(next+1)+' of '+urls.length+'…');sourceIndex=next;playCurrent();return}}destroyHls();attemptId++;updateSources();playStatus(urls.length>1?'No working browser-compatible link found after '+attempted.size+' attempt(s). You can retry a source or choose Open in VLC (.m3u) below.':'Stream unavailable ('+reason+'). Only one link is listed. You can add a source or choose Open in VLC (.m3u) below.','error')}
-function playCurrent(){if(!current)return;attemptId++;const id=attemptId;destroyHls();const sources=sourcesFor(current),url=sources[sourceIndex];if(!url){playStatus('No playable link for this channel','error');return}attempted.add(url);hasPlayed=false;const v=$('video');$('placeholder').style.display='none';playStatus('Connecting to stream '+(sourceIndex+1)+' of '+sources.length+'…');updateSources();startupTimer=setTimeout(()=>{if(id===attemptId&&!hasPlayed)sourceFailed('connection timeout',id)},18000);const isHls=/\.m3u8(?:[?#]|$)/i.test(url)||/\/manifest(?:[?#]|$)/i.test(url);if(isHls&&window.Hls&&Hls.isSupported()){try{const player=new Hls({enableWorker:true,lowLatencyMode:true,maxBufferLength:20});hls=player;player.on(Hls.Events.MANIFEST_PARSED,()=>{if(id!==attemptId)return;v.play().then(()=>{if(id===attemptId)playStatus('Playing link '+(sourceIndex+1)+' of '+sources.length)}).catch(err=>{if(id!==attemptId)return;if(err.name==='NotAllowedError'){clearTimeout(startupTimer);startupTimer=null;playStatus('Tap Play to start. Browser autoplay is blocked.')}else if(err.name!=='AbortError')sourceFailed('playback error',id)})});player.on(Hls.Events.ERROR,(_,data)=>{if(id!==attemptId||!data.fatal)return;sourceFailed(data.type||'HLS error',id)});player.loadSource(url);player.attachMedia(v)}catch(e){sourceFailed('player initialization error',id)}}else if(isHls&&!v.canPlayType('application/vnd.apple.mpegurl')){sourceFailed('HLS player unavailable',id)}else{v.src=url;v.play().then(()=>{if(id===attemptId)playStatus('Playing link '+(sourceIndex+1)+' of '+sources.length)}).catch(err=>{if(id!==attemptId)return;if(err.name==='NotAllowedError'){clearTimeout(startupTimer);startupTimer=null;playStatus('Tap Play to start. Browser autoplay is blocked.')}else if(err.name!=='AbortError')sourceFailed('playback error',id)})}}
-$('video').addEventListener('playing',()=>{if(!current)return;hasPlayed=true;if(startupTimer){clearTimeout(startupTimer);startupTimer=null}playStatus('Playing link '+(sourceIndex+1)+' of '+sourcesFor(current).length)});
-$('video').addEventListener('error',()=>{if(!current||!attempted.size)return;sourceFailed('video error',attemptId)});
-$('nextSource').onclick=()=>{if(!current)return;let arr=sourcesFor(current);if(arr.length<2){playStatus('Only one source is listed. Add another URL below.');return}attempted.clear();failedSources.clear();sourceIndex=(sourceIndex+1)%arr.length;playCurrent()};
+// Only the original list and manually added sources are eligible for the existing
+// admin publish flow. Discovered links and preferences live in the player session.
+function sourcesFor(channel) {
+  const manual=state.alternates[channel.key]||[];
+  return [...new Set([...manual,...channel.urls].map(clean).filter(Boolean))];
+}
+
+let indexRequest;
+async function readLocalFile(path, json=false) {
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),4000);
+  try {
+    const response=await fetch('./playlists/'+path,{signal:controller.signal,redirect:'error'});
+    if (!response.ok) throw Error('Source list unavailable');
+    const text=await response.text();
+    return json ? JSON.parse(text) : text;
+  } finally { clearTimeout(timer); }
+}
+
+function publicId(channel) {
+  if (channel.imported) return '';
+  return channel.id || channel.key.match(/^id:([^|]+)\|[a-z]{0,2}$/)?.[1] || '';
+}
+
+// Look up exact TVG IDs, including feed editions, on demand. Fetch only the
+// required same-site playlists. Do not send searches or channel IDs to a proxy.
+async function discover(session) {
+  if (session.lookup) return session.lookup;
+  const id=publicId(session.channel);
+  if (!id) return;
+  session.lookup=(async()=>{
+    if (!indexRequest) {
+      indexRequest=readLocalFile('source-index.json',true).catch(error=>{
+        indexRequest=null;
+        throw error;
+      });
+    }
+    const index=await indexRequest;
+    if (session!==playback) return;
+    const files=Object.keys(index).filter(path=>
+      /^(?:categories\/)?[a-z]+\.m3u$/.test(path) && Array.isArray(index[path]) && index[path].includes(id));
+    const lists=await Promise.allSettled(files.map(path=>readLocalFile(path)));
+    if (session!==playback) return;
+    for (const result of lists) {
+      if (result.status!=='fulfilled') { session.lookupFailed=true; continue; }
+      for (const row of safeRows(parseM3U(result.value))) {
+        if (row.id!==id || /\[(?:geo-blocked|offline|expired)\]/i.test(row.name)) continue;
+        const url=row.url;
+        if (!/^https:\/\//i.test(url)) continue;
+        if (row.vlc && !session.options.has(url)) session.options.set(url,row.vlc);
+        if (session.urls.includes(url)) continue;
+        session.urls.push(url);
+        session.backups.add(url);
+      }
+    }
+  })().catch(()=>{ session.lookupFailed=true; });
+  return session.lookup;
+}
+
+// A source must actually advance before it is preferred. Keep a bounded,
+// expiring list of fingerprints on this device, never a second copy of signed URLs.
+const GOOD_LINKS='openwave_good_links_v1';
+function preferences() {
+  try {
+    const records=JSON.parse(localStorage.getItem(GOOD_LINKS)||'[]');
+    return records.filter(r=>r && Date.now()-r.time < 30*86400000);
+  } catch { return []; }
+}
+
+async function fingerprint(url) {
+  const bytes=new TextEncoder().encode(url);
+  const digest=await window.crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function rememberPlaying(session, version, url) {
+  if (!window.crypto?.subtle) return;
+  try {
+    const hash=await fingerprint(url);
+    if (!isCurrent(session,version)) return;
+    const key=session.channel.key;
+    const entry={key,hash,backup:session.backups.has(url),time:Date.now()};
+    const history=preferences().filter(r=>r.key!==key);
+    localStorage.setItem(GOOD_LINKS,JSON.stringify([entry,...history].slice(0,100)));
+  } catch { /* Playback works when storage or Web Crypto is unavailable. */ }
+}
+
+async function startPreferred(session, preferred) {
+  const version=session.version;
+  let index=0;
+  try {
+    if (preferred.backup && state.autoNext) await discover(session);
+    if (!isCurrent(session,version)) return;
+    const hashes=await Promise.all(session.urls.map(fingerprint));
+    index=Math.max(0,hashes.indexOf(preferred.hash));
+  } catch { /* Use the listed source. */ }
+  if (!isCurrent(session,version)) return;
+  // Reorder only at selection time. Copy, export and the active channel must agree.
+  if (index>0 && (state.autoNext || !session.backups.has(session.urls[index]))) {
+    session.urls.unshift(...session.urls.splice(index,1));
+    session.preferred=session.urls[0];
+  }
+  startLink(session,0);
+}
+
+function hlsFailure(data) {
+  const detail=String(data.details||'');
+  const status=Number(data.response?.code || data.networkDetails?.status || 0);
+  if (data.type==='keySystemError' || /decrypt/i.test(detail))
+    return {message:'This stream requires protected playback.'};
+  if (/^(manifest|level)Parsing/i.test(detail)) return {message:'The server returned an invalid channel playlist.'};
+  if (data.type==='mediaError' || /codec|parsing|mux/i.test(detail))
+    return {message:'The browser could not decode this stream.'};
+  if (data.type!=='networkError') return {message:'The player could not start this stream.'};
+  const part=/^frag/.test(detail)?'video segment':/^key/.test(detail)?'playback key':
+    /^audio/.test(detail)?'audio track':/^level/.test(detail)?'quality playlist':'channel playlist';
+  if (status===401 || status===403) return {message:'The provider refused access to the '+part+' (HTTP '+status+').'};
+  if (status===404 || status===410) return {message:'The '+part+' was not found (HTTP '+status+').'};
+  if (status===429) return {message:'The provider is limiting requests. Please try again later.'};
+  if (/timeout/i.test(detail)) return {message:'The '+part+' timed out.',retry:true};
+  if (status>=400) return {message:'Could not load the '+part+' (HTTP '+status+').',retry:status===408 || status>=500};
+  return {message:'Could not load the '+part+'. The server may be offline or may restrict browser playback.',retry:true};
+}
+
+function isCurrent(session,version) {
+  return playback===session && session.version===version;
+}
+
+function stopAttempt(session) {
+  // Invalidate all outstanding callbacks before detaching the old media source.
+  session.version++;
+  clearTimeout(session.timer);
+  clearTimeout(session.retryTimer);
+  const video=$('video');
+  video.onplaying=video.onerror=video.ontimeupdate=video.onwaiting=video.onended=null;
+  if (session.hls) {
+    const previous=session.hls;
+    session.hls=null;
+    previous.destroy();
+  }
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+}
+
+function selectChannel(channel, explicit='') {
+  if (playback) stopAttempt(playback);
+  current=channel;
+  const session=playback={
+    channel,urls:sourcesFor(channel),options:new Map(channel.optionsByUrl||[]),
+    backups:new Set(),tried:new Set(),errors:new Map(),index:0,version:0,phase:'loading'
+  };
+  $('playingTitle').textContent=channel.name;
+  $('playingSub').textContent=(channel.country||'Worldwide').toUpperCase()+' · '+(channel.group||'General').split(';').join(' · ');
+  $('placeholder').style.display='none';
+  $('recovery').hidden=true;
+  updateFavButton();
+  showAdminControls();
+  render();
+  const preferred=!explicit && window.crypto?.subtle && preferences().find(r=>r.key===channel.key);
+  if (preferred) {
+    updateSources();
+    playStatus('Checking the last working link…');
+    startPreferred(session,preferred);
+  } else startLink(session,Math.max(0,session.urls.indexOf(explicit)));
+}
+
+function activeUrl() { return playback?.urls[playback.index] || ''; }
+
+function updateSources() {
+  const session=playback, wrap=$('sources');
+  wrap.replaceChildren();
+  if (!session) { wrap.textContent='Select a channel first.'; return; }
+  const {urls,index,errors,backups,phase}=session;
+  $('sourceCount').textContent='('+urls.length+')';
+  $('vlcAll').disabled=urls.length<2;
+  const intent=androidVlc(activeUrl());
+  const launch=$('launchVlc');
+  launch.hidden=!intent;
+  if (intent) launch.href=intent;
+  else launch.removeAttribute('href');
+  $('playerActions').hidden=!intent && phase!=='failed';
+  $('recovery').hidden=phase!=='failed';
+  $('tryOther').hidden=urls.length<2 && (!publicId(session.channel) || (!!session.lookup && !session.lookupFailed));
+  urls.forEach((url,i)=>{
+    const row=document.createElement('div');
+    const selected=i===index;
+    row.className='source-item'+(selected?' active':'');
+    const tag=document.createElement('span');
+    tag.className='source-tag';
+    const kind=backups.has(url)?'Backup':'Link';
+    tag.textContent=errors.has(url)?'Failed':selected && phase==='playing'?'● Active':kind+' '+(i+1);
+    if (errors.has(url)) { tag.style.color='var(--red)'; tag.title=errors.get(url); }
+    const text=document.createElement('span');
+    text.className='source-url';
+    text.title=url;
+    text.textContent=url;
+    const go=document.createElement('button');
+    go.type='button';
+    go.className='btn small';
+    go.textContent=errors.has(url)?'Retry':'Play';
+    go.setAttribute('aria-label',go.textContent+' '+kind.toLowerCase()+' '+(i+1));
+    go.onclick=()=>manualPlay(session,i);
+    row.append(tag,text,go);
+    wrap.append(row);
+  });
+}
+
+function manualPlay(session,index) {
+  if (!session || session!==playback) return;
+  if (session.lookupFailed) { session.lookup=null; session.lookupFailed=false; }
+  session.tried.clear();
+  startLink(session,index);
+}
+
+async function failLink(session,version,problem,retried) {
+  if (!isCurrent(session,version)) return;
+  const {urls,index}=session;
+  const url=urls[index];
+  stopAttempt(session);
+  const ticket=session.version;
+  const offline=navigator.onLine===false;
+  if (!offline && problem.retry && !retried) {
+    session.phase='retrying';
+    updateSources();
+    playStatus(problem.message+' Retrying once…');
+    session.retryTimer=setTimeout(()=>{
+      if (isCurrent(session,ticket)) startLink(session,index,true);
+    },1200);
+    return;
+  }
+  if (!offline && session.preferred===url) {
+    // A dead preference must not slow down every later visit to this channel.
+    try {
+      const keep=preferences().filter(r=>r.key!==session.channel.key);
+      localStorage.setItem(GOOD_LINKS,JSON.stringify(keep));
+    } catch {}
+    session.preferred=null;
+  }
+  session.errors.set(url,problem.message);
+  session.phase='searching';
+  updateSources();
+  if (state.autoNext && !offline && !urls.some(u=>!session.tried.has(u)) && !session.lookup && publicId(session.channel)) {
+    playStatus('Checking for other links to this channel…');
+    await discover(session);
+    if (!isCurrent(session,ticket)) return;
+  }
+  const next=urls.findIndex(u=>!session.tried.has(u));
+  if (next>=0 && state.autoNext && !offline) {
+    // Avoid recursion if a long list of insecure URLs is rejected synchronously.
+    await Promise.resolve();
+    if (isCurrent(session,ticket)) startLink(session,next);
+    return;
+  }
+  session.phase='failed';
+  updateSources();
+  const hint=offline?'You appear to be offline. Reconnect and retry.':problem.message;
+  const summary=session.lookupFailed?' Could not finish checking backups.':
+    session.tried.size>1 && next<0?' Tried '+session.tried.size+' links.':
+    next<0 && session.lookup?' No matching backup found.':'';
+  playStatus(hint+summary,'error');
+}
+
+function startLink(session,index,retried=false) {
+  if (session!==playback) return;
+  stopAttempt(session);
+  const version=session.version;
+  const url=session.urls[index];
+  const video=$('video');
+  session.index=index;
+  session.phase='loading';
+  session.tried.add(url);
+  session.errors.delete(url);
+  const fail=problem=>failLink(session,version,problem,retried);
+  const valid=()=>isCurrent(session,version);
+  updateSources();
+  if (!url) { fail({message:'No usable stream link was found.'}); return; }
+  if (location.protocol==='https:' && /^http:\/\//i.test(url)) {
+    // Try a matching secure source instead of sending an insecure HLS request.
+    fail({message:'This link uses HTTP. Try VLC or a secure HTTPS stream.'});
+    return;
+  }
+  const description=(index+1)+' of '+session.urls.length;
+  const action=retried?'Retrying':session.preferred===url?'Trying last working':
+    session.backups.has(url)?'Trying backup':'Connecting to';
+  playStatus(action+' link '+description+'…');
+  const isHls=/\.m3u8(?:[?#]|$)|\/manifest(?:[?#]|$)/i.test(url);
+  let firstTime=null, remembered=false, started=false;
+  session.timer=setTimeout(()=>fail({message:'The stream took too long to start.',retry:true}),16000);
+  video.onplaying=()=>{
+    if (!valid() || video.paused || video.readyState<2) return;
+    started=true;
+    clearTimeout(session.timer);
+    if (firstTime===null) firstTime=video.currentTime;
+    session.phase='playing';
+    updateSources();
+    playStatus('Playing '+(session.backups.has(url)?'backup ':'')+'link '+description);
+  };
+  video.ontimeupdate=()=>{
+    if (!valid() || remembered || !started || video.paused || video.seeking) return;
+    if (video.currentTime-firstTime>=4) {
+      remembered=true;
+      session.preferred=url;
+      rememberPlaying(session,version,url);
+    }
+  };
+  video.onwaiting=()=>{
+    if (!valid() || !started || video.paused || video.seeking) return;
+    clearTimeout(session.timer);
+    session.timer=setTimeout(()=>{
+      if (valid() && !video.paused && !video.seeking && video.readyState<3)
+        fail({message:'Playback stalled while loading the next segment.',retry:true});
+    },16000);
+  };
+  video.onerror=()=>{
+    if (!valid() || !video.error || video.error.code===1) return;
+    const code=video.error.code;
+    if (code===2) fail({message:'The media connection was interrupted.',retry:true});
+    else fail({message:code===3?'The browser could not decode this video.':'The browser could not open this media format or link.'});
+  };
+  const play=()=>{
+    if (!valid()) return;
+    video.play().catch(error=>{
+      if (!valid()) return;
+      if (error.name==='NotAllowedError') {
+        clearTimeout(session.timer);
+        playStatus('Tap Play in the video to start.');
+      } else if (error.name!=='AbortError') {
+        fail({message:'The browser could not start playback.'});
+      }
+    });
+  };
+  try {
+    if (isHls && window.Hls?.isSupported()) {
+      const engine=window.Hls;
+      const player=session.hls=new engine({enableWorker:true,lowLatencyMode:true,maxBufferLength:20});
+      player.on(engine.Events.MANIFEST_PARSED,play);
+      player.on(engine.Events.ERROR,(_,data)=>{
+        if (valid() && data.fatal) fail(hlsFailure(data));
+      });
+      player.loadSource(url);
+      if (valid()) player.attachMedia(video);
+    } else if (isHls && !video.canPlayType('application/vnd.apple.mpegurl')) {
+      fail({message:'This browser could not load an HLS player.'});
+    } else {
+      video.src=url;
+      play();
+    }
+  } catch { fail({message:'The video player could not start.'}); }
+}
+
+async function nextLink() {
+  const session=playback;
+  if (!session) return playStatus('Choose a channel first.');
+  const version=session.version;
+  if (session.urls.length<2 && publicId(session.channel)) {
+    if (session.lookupFailed) { session.lookup=null; session.lookupFailed=false; }
+    playStatus('Checking for another link…');
+    await discover(session);
+    if (!isCurrent(session,version)) return;
+    updateSources();
+  }
+  if (session.urls.length>1) manualPlay(session,(session.index+1)%session.urls.length);
+  else playStatus(session.lookupFailed?'Could not check for backup links. Retry when connected.':
+    'No other matching link found. You can add one under Channel stream links.');
+}
+
+$('retryLink').onclick=()=>manualPlay(playback,playback.index);
+$('tryOther').onclick=$('nextSource').onclick=nextLink;
 $('autoNext').checked=state.autoNext!==false;
-$('autoNext').onchange=e=>{state.autoNext=e.target.checked;save();playStatus(state.autoNext?'Automatic source switching enabled.':'Automatic source switching disabled.')};
+$('autoNext').onchange=e=>{
+  state.autoNext=e.target.checked;
+  save();
+  playStatus(state.autoNext?'Automatic source switching enabled.':'Automatic source switching disabled.');
+};
 $('favCurrent').onclick=()=>{if(current)toggleFav(current)};
-$('copyUrl').onclick=async()=>{if(!current)return;const url=sourcesFor(current)[sourceIndex];try{await navigator.clipboard.writeText(url);playStatus('Stream URL copied.')}catch{playStatus('Could not copy automatically. Select the link in the sources panel.','error')}};
-$('external').onclick=()=>{if(current)window.open(sourcesFor(current)[sourceIndex],'_blank','noopener,noreferrer')};
+$('copyUrl').onclick=async()=>{
+  const url=activeUrl();
+  if (!url) return playStatus('Select a channel first.');
+  try {
+    await navigator.clipboard.writeText(url);
+    if (url===activeUrl()) playStatus('Stream URL copied.');
+  } catch { playStatus('Copy the link from Channel stream links.','error'); }
+};
+$('external').onclick=()=>{if(activeUrl())window.open(activeUrl(),'_blank','noopener,noreferrer')};
 
-function vlcPlaylist(urls, name){
-  const safeTitle=String(name||'OpenWave TV').replace(/[\r\n",]/g,' ').slice(0,120);
-  return '#EXTM3U\n'+urls.map((url,i)=>'#EXTINF:-1,'+safeTitle+(urls.length>1?' — Source '+(i+1):'')+'\n'+url+'\n').join('');
+// Let Android Chrome hand the URL to the installed VLC app on a real tap.
+// There is no automatic redirect, app-install prompt or third-party fallback.
+function androidVlc(input) {
+  if (!/Android/i.test(navigator.userAgent || '') || !clean(input)) return '';
+  const source=new URL(input);
+  source.hash='';
+  // Fragments are reserved for the fixed Android intent fields.
+  return 'intent://'+source.host+source.pathname+source.search+
+    '#Intent;scheme='+source.protocol.slice(0,-1)+';action=android.intent.action.VIEW;type=video%2F*;package=org.videolan.vlc;end';
 }
-function downloadVlcPlaylist(all){
-  if(!current){playStatus('Select a channel first.');return}
-  const urls=sourcesFor(current);
-  const chosen=all?[...urls.slice(sourceIndex),...urls.slice(0,sourceIndex)]:[urls[sourceIndex]];
-  if(!chosen.length||!chosen[0]){playStatus('No stream URL available.','error');return}
-  const safeName=(current.name||'channel').replace(/[^a-z0-9_-]+/gi,'_').replace(/^_+|_+$/g,'').slice(0,64)||'channel';
-  const blob=new Blob([vlcPlaylist(chosen,current.name)],{type:'audio/x-mpegurl;charset=utf-8'});
-  const link=document.createElement('a');const blobUrl=URL.createObjectURL(blob);
-  link.href=blobUrl;link.download='OpenWave_'+safeName+(all?'_all_sources':'')+'.m3u';
-  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(blobUrl),60000);
-  playStatus('VLC playlist downloaded. Open the .m3u file with VLC Media Player'+(all?' (all '+chosen.length+' stream links included).':'.'));
+
+$('launchVlc').onclick=()=>{
+  if (playback && playback.phase!=='failed') {
+    stopAttempt(playback);
+    playback.phase='failed';
+    updateSources();
+  }
+  playStatus('If VLC doesn’t open, download the VLC playlist under More playback options.');
+};
+
+function vlcPlaylist(urls, name, optionsByUrl=new Map()) {
+  const title=String(name||'OpenWave TV').replace(/[\x00-\x1f\x7f\u0085\u2028\u2029",]/g,' ').slice(0,120);
+  const lines=['#EXTM3U'];
+  const list=[...new Set(urls.map(clean).filter(Boolean))];
+  list.forEach((url,i)=>{
+    lines.push('#EXTINF:-1,'+title+(list.length>1?' — Source '+(i+1):''));
+    for (const line of optionsByUrl.get(url)||[]) {
+      const safe=vlcOption(line);
+      if (safe) lines.push(safe);
+    }
+    lines.push(url);
+  });
+  return lines.join('\n')+'\n';
 }
-$('vlcCurrent').onclick=()=>downloadVlcPlaylist(false);
+
+function downloadVlcPlaylist(all) {
+  if (!activeUrl()) return playStatus('Select a channel with a stream first.');
+  const {channel,urls,index,options}=playback;
+  const chosen=all?[...urls.slice(index),...urls.slice(0,index)]:[urls[index]];
+  const safeName=channel.name.replace(/[^a-z0-9_-]+/gi,'_').replace(/^_+|_+$/g,'').slice(0,64)||'channel';
+  const blob=new Blob([vlcPlaylist(chosen,channel.name,options)],{type:'audio/x-mpegurl;charset=utf-8'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download='OpenWave_'+safeName+(all?'_all_sources':'')+'.m3u';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  playStatus('Open the downloaded .m3u file in VLC Media Player.');
+}
+$('downloadVlc').onclick=$('vlcCurrent').onclick=()=>downloadVlcPlaylist(false);
 $('vlcAll').onclick=()=>downloadVlcPlaylist(true);
+$('fullScreen').onclick=()=>{const v=$('video');if(v.requestFullscreen)v.requestFullscreen().catch(()=>{})};
+$('sourceForm').onsubmit=e=>{
+  e.preventDefault();
+  if (!current) return playStatus('Choose a channel first.');
+  const url=clean($('sourceInput').value);
+  if (!url) return playStatus('Enter a valid HTTP or HTTPS stream URL.','error');
+  const links=state.alternates[current.key]||[];
+  if (!links.includes(url)) links.unshift(url);
+  state.alternates[current.key]=links;
+  save();
+  $('sourceInput').value='';
+  selectChannel(current,url);
+};
 
-$('fullScreen').onclick=()=>{let v=$('video');if(v.requestFullscreen)v.requestFullscreen().catch(()=>{})};
-$('sourceForm').onsubmit=e=>{e.preventDefault();if(!current)return playStatus('Choose a channel first.','error');let url=clean($('sourceInput').value);if(!url)return playStatus('Enter a valid http(s) URL.','error');let arr=state.alternates[current.key]||[];if(!arr.includes(url))arr.unshift(url);state.alternates[current.key]=arr;save();$('sourceInput').value='';sourceIndex=0;attempted.clear();failedSources.clear();updateSources();playCurrent()};
 function feedRequests(region) {
   const ids = combinedFeeds.get(region) || (categoryFeeds.has(region) ? [region] : null);
   if (ids) return ids.map(name => ({name,url:'https://iptv-org.github.io/iptv/categories/'+name+'.m3u'}));
