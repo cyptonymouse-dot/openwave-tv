@@ -19,8 +19,8 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><meta name="application-name" content="OpenWave TV"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icon.svg"><title>OpenWave TV — Free IPTV Player</title>
 <style>
-:root{color-scheme:dark;--bg:#080d19;--surface:#121a2b;--surface2:#19243a;--line:#2a3650;--text:#f2f6ff;--muted:#9daec8;--accent:#5c8dff;--cyan:#3fe0cd;--red:#ff6279}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1600px;margin:auto;padding:22px 24px}.top{display:flex;gap:15px;align-items:center;justify-content:space-between;margin-bottom:23px;flex-wrap:wrap}.brand{font-size:24px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--cyan)}.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn,select,input{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:11px;padding:10px 13px;min-height:40px}.btn:hover{border-color:var(--accent);background:#23304a}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}.btn.small{padding:6px 9px;min-height:32px;font-size:12px}.btn:disabled{opacity:.55;cursor:not-allowed}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);gap:20px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}.player-frame{position:relative;background:#000;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}.player-frame video{width:100%;height:100%;background:#000}.placeholder{position:absolute;text-align:center;pointer-events:none;color:#8ea1be}.placeholder strong{display:block;font-size:23px;color:#dce8ff}.player-meta{padding:19px 21px}.playing{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.7px}.playing h2{font-size:24px;line-height:1.3;margin:4px 0 5px}.muted{color:var(--muted)}.note{padding:10px 13px;margin-top:15px;border:1px solid var(--line);background:#0d1626;border-radius:10px;color:var(--muted);font-size:12px}.player-tools{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap;align-items:center}.auto-switch{display:inline-flex;align-items:center;gap:7px;color:#d8e5ff;font-size:12px}.auto-switch input{accent-color:var(--cyan);width:16px;height:16px}.source-panel{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.source-panel summary{cursor:pointer;color:#d7e5ff;font-weight:700}.source-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}.source-item{background:#0d1728;border:1px solid var(--line);border-radius:10px;display:flex;gap:8px;align-items:center;padding:9px 10px}.source-item.active{border-color:var(--cyan)}.source-url{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}.source-tag{font-size:10px;color:var(--cyan)}.source-form{display:flex;gap:8px;margin-top:10px}.source-form input{flex:1;min-width:0}.directory{display:flex;flex-direction:column;height:min(86vh,900px);min-height:540px}.directory-head{padding:18px;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-head h3{margin:0;font-size:18px}.count{color:var(--muted);font-size:12px}.search{width:100%;margin-top:14px}.filters{display:flex;gap:8px;margin-top:10px}.filters select{flex:1;min-width:0}.tabs{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}.tab{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);background:transparent}.tab.active{color:#fff;background:#324776;border-color:#617dba}.channels{overflow:auto;min-height:0;flex:1;padding:8px}.channel{display:flex;gap:12px;align-items:center;padding:11px;border-radius:12px;border:1px solid transparent;margin:2px 0}.channel:hover{background:var(--surface2)}.channel.selected{background:#1d2c45;border-color:#3e5e8c}.logo{height:47px;width:55px;flex:none;background:#24344e;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:850;color:#bdcef2;overflow:hidden}.logo img{max-height:37px;max-width:48px;object-fit:contain}.ch-info{min-width:0;flex:1}.ch-title{font-weight:700;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.ch-sub{color:var(--muted);font-size:12px}.star{border:0;background:none;color:#6f829d;font-size:24px;padding:3px 8px}.star.on{color:#f9c65c}.empty{padding:28px;color:var(--muted);text-align:center}.footer{color:var(--muted);font-size:12px;margin:22px 3px}.overlay{position:fixed;inset:0;background:#020713bb;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.overlay.open{display:flex}.modal{width:min(590px,100%);max-height:92vh;overflow:auto;padding:24px;background:#172136;border:1px solid #405170;border-radius:18px}.modal h2{margin:0 0 8px}.field{margin:15px 0}.field label{display:block;margin-bottom:6px;color:#bfcee8;font-weight:700}.field input,.field select{width:100%}.field p{font-size:12px;color:var(--muted);margin:6px 0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:19px}.status{font-size:12px;color:var(--cyan);margin-top:8px;min-height:16px;overflow-wrap:anywhere}.error{color:var(--red)}.chip{font-size:11px;color:#afc4e8;border:1px solid var(--line);padding:3px 7px;border-radius:7px}.loader{display:none;width:14px;height:14px;border:2px solid #fff5;border-top-color:#fff;border-radius:50%;animation:spin .75s linear infinite}.loading .loader{display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:980px){.layout{grid-template-columns:1fr}.directory{height:650px;min-height:350px}.shell{padding:14px}.top{margin-bottom:14px}}@media(max-width:520px){.playing h2{font-size:20px}.filters{flex-direction:column}.source-form{flex-direction:column}}
-.actions{max-width:100%}#installBtn{background:#1b4b46;border-color:#318b80;color:#eafff9;font-weight:700}@media(max-width:980px){.top{display:block}.top .brand{margin-bottom:12px}.actions{flex-wrap:nowrap;overflow-x:auto;padding:0 0 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.actions .btn,.actions .chip{flex-shrink:0;scroll-snap-align:start;white-space:nowrap}.layout{gap:12px}.player-meta{padding:13px}.directory{height:auto;min-height:0;max-height:none}.directory-head{padding:14px}.channels{max-height:65vh;overflow:auto}.playing h2{font-size:20px}}@media(max-width:640px){.shell{padding:10px}.brand{font-size:22px}.player-frame{position:sticky;top:0;z-index:4;box-shadow:0 7px 22px #0009}.playing{gap:6px}.player-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.player-tools .btn{min-height:44px;padding:9px 5px;white-space:normal}.auto-switch{grid-column:1/-1;min-height:38px}.filters{display:grid;grid-template-columns:1fr}.filters select,.search{min-height:46px}.tabs{flex-wrap:nowrap;overflow:auto;padding-bottom:4px}.tabs .tab{white-space:nowrap;min-height:40px}.channel{padding:12px 9px;min-height:70px}.channel .star{min-width:42px;min-height:42px}.source-form input{min-height:44px}.note{line-height:1.55}.footer{padding-bottom:24px}}@media(display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+:root{color-scheme:dark;--bg:#080d19;--surface:#121a2b;--surface2:#19243a;--line:#2a3650;--text:#f2f6ff;--muted:#9daec8;--accent:#5c8dff;--cyan:#3fe0cd;--red:#ff6279}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1600px;margin:auto;padding:22px 24px}.top{display:flex;gap:15px;align-items:center;justify-content:space-between;margin-bottom:23px;flex-wrap:wrap}.brand{font-size:24px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--cyan)}.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn,select,input{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:11px;padding:10px 13px;min-height:40px}.btn:hover{border-color:var(--accent);background:#23304a}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}.btn.small{padding:6px 9px;min-height:32px;font-size:12px}.btn:disabled{opacity:.55;cursor:not-allowed}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);gap:20px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}.player-frame{position:relative;background:#000;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}.player-frame video{width:100%;height:100%;background:#000}.placeholder{position:absolute;text-align:center;pointer-events:none;color:#8ea1be}.placeholder strong{display:block;font-size:23px;color:#dce8ff}.player-meta{padding:19px 21px}.playing{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.7px}.playing h2{font-size:24px;line-height:1.3;margin:4px 0 5px}.muted{color:var(--muted)}.note{padding:10px 13px;margin-top:15px;border:1px solid var(--line);background:#0d1626;border-radius:10px;color:var(--muted);font-size:12px}.player-tools{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap;align-items:center}.auto-switch{display:inline-flex;align-items:center;gap:7px;color:#d8e5ff;font-size:12px}.auto-switch input{accent-color:var(--cyan);width:16px;height:16px}.source-panel{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.source-panel summary{cursor:pointer;color:#d7e5ff;font-weight:700}.source-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}.source-item{background:#0d1728;border:1px solid var(--line);border-radius:10px;display:flex;gap:8px;align-items:center;padding:9px 10px}.source-item.active{border-color:var(--cyan)}.source-url{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}.source-tag{font-size:10px;color:var(--cyan)}.source-form{display:flex;gap:8px;margin-top:10px}.source-form input{flex:1;min-width:0}.directory{display:flex;flex-direction:column;height:min(86vh,900px);min-height:540px}.directory-head{padding:18px;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-head h3{margin:0;font-size:18px}.count{color:var(--muted);font-size:12px}.search{width:100%;margin-top:14px}.channels{overflow:auto;min-height:0;flex:1;padding:8px}.channel{display:flex;gap:12px;align-items:center;padding:11px;border-radius:12px;border:1px solid transparent;margin:2px 0}.channel:hover{background:var(--surface2)}.channel.selected{background:#1d2c45;border-color:#3e5e8c}.logo{height:47px;width:55px;flex:none;background:#24344e;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:850;color:#bdcef2;overflow:hidden}.logo img{max-height:37px;max-width:48px;object-fit:contain}.ch-info{min-width:0;flex:1}.ch-title{font-weight:700;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.ch-sub{color:var(--muted);font-size:12px}.star{border:0;background:none;color:#6f829d;font-size:24px;padding:3px 8px}.star.on{color:#f9c65c}.empty{padding:28px;color:var(--muted);text-align:center}.footer{color:var(--muted);font-size:12px;margin:22px 3px}.overlay{position:fixed;inset:0;background:#020713bb;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.overlay.open{display:flex}.modal{width:min(590px,100%);max-height:92vh;overflow:auto;padding:24px;background:#172136;border:1px solid #405170;border-radius:18px}.modal h2{margin:0 0 8px}.field{margin:15px 0}.field label{display:block;margin-bottom:6px;color:#bfcee8;font-weight:700}.field input,.field select{width:100%}.field p{font-size:12px;color:var(--muted);margin:6px 0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:19px}.status{font-size:12px;color:var(--cyan);margin-top:8px;min-height:16px;overflow-wrap:anywhere}.error{color:var(--red)}.loader{display:none;width:14px;height:14px;border:2px solid #fff5;border-top-color:#fff;border-radius:50%;animation:spin .75s linear infinite}.loading .loader{display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:980px){.layout{grid-template-columns:1fr}.directory{height:650px;min-height:350px}.shell{padding:14px}.top{margin-bottom:14px}}@media(max-width:520px){.playing h2{font-size:20px}.source-form{flex-direction:column}}
+.actions{max-width:100%}#installBtn{background:#1b4b46;border-color:#318b80;color:#eafff9;font-weight:700}@media(max-width:980px){.top{display:block}.top .brand{margin-bottom:12px}.actions{flex-wrap:nowrap;overflow-x:auto;padding:0 0 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.actions .btn{flex-shrink:0;scroll-snap-align:start;white-space:nowrap}.layout{gap:12px}.player-meta{padding:13px}.directory{height:auto;min-height:0;max-height:none}.directory-head{padding:14px}.channels{max-height:65vh;overflow:auto}.playing h2{font-size:20px}}@media(max-width:640px){.shell{padding:10px}.brand{font-size:22px}.player-frame{position:sticky;top:0;z-index:4;box-shadow:0 7px 22px #0009}.playing{gap:6px}.player-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.player-tools .btn{min-height:44px;padding:9px 5px;white-space:normal}.auto-switch{grid-column:1/-1;min-height:38px}.search{min-height:46px}.channel{padding:12px 9px;min-height:70px}.channel .star{min-width:42px;min-height:42px}.source-form input{min-height:44px}.note{line-height:1.55}.footer{padding-bottom:24px}}@media(display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
 .cloud-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #globalPublishing:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;scroll-margin-block:100px}
 #globalPublishing .btn{min-height:44px;font-weight:700;font-size:14px}
@@ -51,7 +51,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible
   .brand small{font-size:10px;letter-spacing:.55px}
   .actions{margin-top:8px;gap:7px;padding-bottom:4px}
   .actions .btn{min-height:44px;padding:10px 12px}
-  .actions .chip{min-height:30px;display:inline-flex;align-items:center}
   .layout{display:flex;flex-direction:column;gap:12px}
   .layout>section,.layout>aside{min-width:0;width:100%}
   .panel{border-radius:14px}
@@ -65,11 +64,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible
   .source-panel{margin-top:12px}
   .directory-head{padding:12px}
   .section-head h3{font-size:19px}
-  .search,.filters select{font-size:16px;min-height:48px}
-  .filters{grid-template-columns:minmax(0,1fr)}
-  .tabs{margin-top:10px;gap:6px;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tabs .tab{min-height:44px;padding:10px 12px;font-size:13px}
+  .search{font-size:16px;min-height:48px}
   .channel{min-height:72px;padding:10px 8px;gap:10px}
   .logo{width:52px;height:50px}
   .ch-title{font-size:15px}
@@ -103,12 +98,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible
   .brand small{letter-spacing:.5px;font-size:10px}
   .actions{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
   .actions::-webkit-scrollbar{display:none}
-  #cartoonBtn,#movieBtn,#natureBtn{display:none}
   .actions .btn{min-height:44px;flex-shrink:0}
   #addBtn{order:0}
   #refreshBtn{order:1}
   #installBtn{order:2}
-  #statusBadge{order:3}
   .layout{display:flex;flex-direction:column;gap:10px}
   .layout>section,.layout>aside{min-width:0;width:100%}
   .player-frame{position:relative;top:auto;aspect-ratio:16/9}
@@ -131,10 +124,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible
   .directory{height:auto;max-height:none;min-height:0;overflow:visible}
   .directory-head{padding:12px}
   .section-head h3{font-size:19px}
-  .filters{display:grid;grid-template-columns:minmax(0,1fr)}
-  .filters select,.search{min-height:48px;font-size:16px}
-  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .tabs .tab{white-space:nowrap;min-height:44px}
+  .search{min-height:48px;font-size:16px}
   .channels{max-height:none;overflow:visible}
   .channel{min-height:72px}
   .mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));bottom:0;left:0;right:0;z-index:30;background:#101b2df5;border-top:1px solid #354663;padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -10px 26px #0008;backdrop-filter:blur(16px)}
@@ -148,14 +138,109 @@ button:focus-visible,select:focus-visible,input:focus-visible,.tab:focus-visible
 }
 .reset-link{display:inline-block;padding:12px 0;color:#a7e8ff;text-underline-offset:3px;font-weight:600;font-size:14px}
 .reset-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-</style></head><body><div class="shell"><header class="top"><div class="brand">◉ Open<span>Wave</span> TV<small>Public live TV, cartoons, movies & documentaries</small></div><div class="actions"><span class="chip" id="statusBadge">Ready</span><button class="btn" id="cartoonBtn">🎨 Cartoons & Kids</button><button class="btn" id="movieBtn">🎬 Free Movies</button><button class="btn" id="natureBtn">🦁 Nature & Discovery</button><button class="btn" id="installBtn" hidden>⬇ Install app</button><button class="btn" id="refreshBtn">↻ Refresh</button><button class="btn primary" id="addBtn">＋ Add playlist / stream</button></div></header><main class="layout"><section><div class="panel"><div class="player-frame"><video id="video" controls playsinline crossorigin="anonymous"></video><div id="placeholder" class="placeholder"><strong>◉ OpenWave TV</strong>Select a channel to start watching</div></div><div class="player-meta"><div class="playing"><div><div class="eyebrow">LIVE STREAM</div><h2 id="playingTitle">Choose a channel</h2><div id="playingSub" class="muted">Browse the directory to get started</div></div><button class="btn small" id="favCurrent" title="Favourite current channel">☆ Favourite</button></div>
+/* Channel directory */
+.directory-head{padding:16px 16px 12px}
+.directory-head svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.section-head{gap:8px;justify-content:flex-start;flex-wrap:wrap}
+.section-head h3{font-size:18px;letter-spacing:-.35px}
+.section-head .count{color:#b6c8e6;font-variant-numeric:tabular-nums;background:#1d2a43;border-radius:16px;padding:2px 8px}
+.library{display:inline-flex;align-items:center;gap:5px;margin-left:auto;min-height:36px;border:1px solid #344866;border-radius:10px;color:#c6d8f6;background:transparent;padding:6px 10px;font-size:13px;font-weight:600}
+.library svg{width:16px;height:16px;stroke-width:2.5}
+.search-box,.filter{position:relative;margin-top:10px}
+.search-box svg,.filter svg,.filter label{position:absolute;top:50%;transform:translateY(-50%);color:#a5b6d0;pointer-events:none}
+.search-box svg{left:13px;width:18px;height:18px}
+.search-box .search,.filter select{margin:0;width:100%;height:44px;background:#0c1425;min-width:0}
+.search-box .search{padding-left:40px}
+.search-box .search::placeholder{color:#99abc6}
+.sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.14fr);gap:6px;margin-top:12px}
+.sections button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;padding:7px 1px;border:1px solid var(--line);border-radius:11px;color:#c5d3ea;background:var(--surface2);font-size:13px;font-weight:600;line-height:1.3}
+@media(hover:hover){.sections button:hover,.library:hover{background:#24375c;border-color:#607da9}}
+.sections [aria-pressed="true"],.library[aria-pressed="true"]{color:#72f6e4;background:#103537;border-color:var(--cyan)}
+.filter label{left:13px;font-size:13px;font-weight:500}
+.filter select{display:block;color:var(--text);font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;padding:0 36px 0 84px;text-overflow:ellipsis}
+.filter svg{right:12px;width:17px}
+.tabs{display:grid;grid-template-columns:auto auto auto;align-items:stretch;border-bottom:1px solid var(--line);margin-top:6px}
+.tab{position:relative;border:0;padding:10px 2px;min-height:42px;font-size:13px;font-weight:600;color:#aebed7;background:transparent;line-height:1.35}
+.tab:hover,.tab.active{color:#f2f6ff}
+.tab.active:after{content:"";position:absolute;bottom:0;left:6px;right:6px;height:3px;border-radius:3px 3px 0 0;background:var(--cyan)}
+.tab:focus-visible{outline-offset:-3px;border-radius:5px}
+.directory-head .status:empty{display:none}
+.channel{cursor:pointer}
+.ch-info{overflow:hidden}
+.ch-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){
+  .directory-head{padding:12px}
+  .library,.tab{min-height:44px}
+  .search-box .search,.filter select{height:46px;font-size:16px}
+  .sections button{min-height:58px}
+}
+@media(min-width:981px) and (max-width:1080px){
+  .section-head h3{font-size:16px}
+  .library{padding:6px}
+}
+@media(max-width:390px){
+  .directory-head{padding:10px}
+  .section-head{gap:5px}
+  .section-head h3{font-size:16px}
+  .library{font-size:12px;padding:6px}
+  .section-head .count{padding:2px 5px}
+  .sections{gap:4px}
+  .sections button,.tab{font-size:12px}
+  .filter select{padding-left:72px}
+  .filter label{font-size:12px;left:10px}
+}
+@media(max-width:350px){
+  .sections button,.tab{font-size:11px}
+  .library svg{display:none}
+  .filter select{padding-left:65px;padding-right:22px}
+  .filter svg{right:5px}
+}
+</style></head><body><div class="shell"><header class="top"><div class="brand">◉ Open<span>Wave</span> TV<small>Public live TV, cartoons, movies & documentaries</small></div><div class="actions"><button class="btn" id="installBtn" hidden>⬇ Install app</button><button class="btn" id="refreshBtn">↻ Refresh</button><button class="btn primary" id="addBtn">＋ Add playlist / stream</button></div></header><main class="layout"><section><div class="panel"><div class="player-frame"><video id="video" controls playsinline crossorigin="anonymous"></video><div id="placeholder" class="placeholder"><strong>◉ OpenWave TV</strong>Select a channel to start watching</div></div><div class="player-meta"><div class="playing"><div><div class="eyebrow">LIVE STREAM</div><h2 id="playingTitle">Choose a channel</h2><div id="playingSub" class="muted">Browse the directory to get started</div></div><button class="btn small" id="favCurrent" title="Favourite current channel">☆ Favourite</button></div>
 <div id="globalPublishing" role="group" aria-label="Global Favourites publishing" tabindex="-1" hidden>
   <button type="button" class="btn" id="publishGlobal" aria-describedby="publishHint" disabled>🌍 Publish globally</button>
   <button type="button" class="btn" id="removeGlobal" hidden>Remove global listing</button>
   <span id="publishHint" class="muted" role="status"></span>
 </div>
-<div id="playStatus" class="status"></div><div class="mobile-quick-tools"><button type="button" class="btn primary" id="mobileFullscreen">⛶ Fullscreen</button><button type="button" class="btn" id="mobileNextSource">⇄ Next source</button></div><details class="mobile-tools-collapse"><summary>⚙ More playback options</summary><div class="player-tools"><label class="auto-switch"><input type="checkbox" id="autoNext" checked> Auto-try next link</label><button class="btn small" id="nextSource">⇄ Try next source</button><button class="btn small" id="copyUrl">Copy stream URL</button><button class="btn small" id="external">Open stream URL</button><button class="btn small" id="vlcCurrent" title="Download an M3U file for VLC">▶ Open in VLC (.m3u)</button><button class="btn small" id="vlcAll" title="Export all links for this channel as a VLC playlist">⇩ All links for VLC</button><button class="btn small" id="fullScreen">⛶ Fullscreen</button></div></details><details class="source-panel"><summary>Channel stream links <span id="sourceCount" class="muted"></span></summary><div id="sources" class="source-list"><div class="muted">Select a channel first.</div></div><form id="sourceForm" class="source-form"><input id="sourceInput" type="url" placeholder="Add alternative https://...m3u8 URL" required><button class="btn small" type="submit">Add link</button></form></details><div class="note" id="vlcHelp"><strong>VLC fallback:</strong> If browser playback fails, click <strong>Open in VLC (.m3u)</strong>, then open the downloaded playlist with VLC. For multiple stream URLs, choose <strong>All links for VLC</strong>. VLC must be installed; it opens as a separate app and may play formats blocked by browsers. It cannot repair offline, expired, paywalled or geo-restricted streams.</div><div class="note" id="natureExtra" hidden><strong>Wildlife & science viewing:</strong> Browse the free nature, outdoor, education and documentary feeds below. For an official free wildlife documentary service, <a href="https://www.earthtouch.tv/home/" target="_blank" rel="noopener noreferrer" style="color:#a8c7ff">visit Earth Touch TV ↗</a> (availability varies by platform and country). <strong>Discovery Channel and Animal Planet</strong> are not included as free channels unless an authorized stream becomes available.</div><div class="note" id="movieExtra" hidden><strong>Prefer a movie you can choose yourself?</strong> <a href="https://watch.plex.tv/" target="_blank" rel="noopener noreferrer" style="color:#a8c7ff">Browse free on-demand movies on Plex ↗</a>. Plex opens in its own official player; titles and availability vary by country. These IPTV feeds are live channels, not on-demand movies.</div><div class="note">Streams are provided by independent broadcasters. Playback depends on availability, region restrictions, browser support, and CORS. Automatic source switching tries each available URL once when a link fails, but cannot bypass broadcaster restrictions. Use streams you are authorized to watch. Adult-labelled channels are filtered by name/category, but automatic filtering cannot guarantee that all programming is age-appropriate. Review channels before children watch.</div></div></div></section><aside class="panel directory"><div class="directory-head"><div class="section-head"><h3>Explore channels</h3><span id="count" class="count">0 channels</span></div><input class="search" id="search" placeholder="Search by channel name, group, ID..."><div class="filters"><select id="region"><option value="movies-all">🎬 Free Movies (international)</option><option value="nature-all">🦁 Nature & Discovery (free alternatives)</option><option value="outdoor">🐾 Wildlife & Outdoors</option><option value="education">🔬 Science & Learning</option><option value="science">🧪 Science Channels</option><option value="travel">🌎 Travel & Exploration</option><option value="culture">🏛️ History & Culture</option><option value="movies">🎥 Movie Channels</option><option value="classic">📽️ Classic Movies</option><option value="comedy">😄 Comedy</option><option value="documentary">🌍 Documentary Films</option><option value="cartoons">🎨 Cartoons & Kids (combined)</option><option value="animation">🎞️ Animation / Cartoons</option><option value="kids">🧸 Kids TV</option><option value="family">👨‍👩‍👧 Family TV</option><option value="lk">🇱🇰 Sri Lanka</option><option value="in">🇮🇳 India</option><option value="ae">🇦🇪 UAE</option><option value="gb">🇬🇧 United Kingdom</option><option value="us">🇺🇸 United States</option><option value="pk">🇵🇰 Pakistan</option><option value="au">🇦🇺 Australia</option><option value="world">🌐 Worldwide (large playlist)</option><option value="other">Other country…</option><option value="custom">My playlists</option></select><select id="category"><option value="">All categories</option></select></div><div class="tabs"><button class="tab active" data-tab="all">All channels</button><button class="tab" data-tab="favorites">★ My Favourites</button><button class="tab" data-tab="global">🌍 Global Favourites</button><button class="tab" data-tab="custom">My streams</button></div><div class="cloud-controls"><button id="reloadGlobal" class="btn small">↻ Refresh global</button><button id="adminLoginBtn" class="btn small" hidden>Admin sign in</button><a id="showPublishing" href="#globalPublishing" hidden>Show publishing controls ↑</a><button id="adminLogoutBtn" class="btn small" hidden>Sign out</button></div><div id="cloudStatus" class="status"></div><div id="loadStatus" class="status">Loading playlist…</div></div><div id="channels" class="channels"></div></aside></main><footer class="footer">Playlist data: <a style="color:#a8c7ff" href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org/iptv</a> • No subscription, DRM bypass, or paid TV access included. This app does not host video content. Saved links and favourites remain in this browser.</footer></div>
-<div class="overlay" id="adminWrap"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><h2 id="adminTitle">OpenWave administrator</h2><p class="muted">Only approved administrators can edit Global Favourites.</p><form id="adminForm"><div class="field"><label for="adminEmail">Email</label><input type="email" id="adminEmail" autocomplete="username" required></div><div class="field"><label for="adminPassword">Password</label><input type="password" id="adminPassword" autocomplete="current-password" required></div><a class="reset-link" href="./reset-password.html">Forgot password?</a><div id="adminStatus" class="status" role="status" aria-live="polite"></div><div class="modal-actions"><button type="button" class="btn" id="adminCancel">Cancel</button><button type="submit" class="btn primary">Sign in</button></div></form></div></div><div class="overlay" id="modalWrap"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Add a source</h2><div class="muted">Import a public M3U playlist or add one direct stream. For country playlists, use the country selection in the sidebar.</div><div class="field"><label for="addType">Source type</label><select id="addType"><option value="playlist">M3U / M3U8 playlist URL</option><option value="stream">Single stream URL</option><option value="paste">Paste playlist text</option></select></div><div class="field" id="nameField"><label for="addName">Channel or playlist name</label><input id="addName" placeholder="My channel / My playlist"></div><div class="field" id="urlField"><label for="addUrl">URL</label><input id="addUrl" placeholder="https://example.com/list.m3u"></div><div class="field" id="pasteField" hidden><label for="pasteText">M3U text</label><textarea id="pasteText" rows="7" style="width:100%;background:#10192b;color:#fff;border:1px solid #405170;border-radius:10px;padding:10px" placeholder="#EXTM3U&#10;#EXTINF:-1,Example Channel&#10;https://example.com/live.m3u8"></textarea></div><div class="status" id="addStatus"></div><div class="modal-actions"><button class="btn" id="closeModal">Cancel</button><button class="btn primary" id="saveSource">Import</button></div></div></div>
+<div id="playStatus" class="status"></div><div class="mobile-quick-tools"><button type="button" class="btn primary" id="mobileFullscreen">⛶ Fullscreen</button><button type="button" class="btn" id="mobileNextSource">⇄ Next source</button></div><details class="mobile-tools-collapse"><summary>⚙ More playback options</summary><div class="player-tools"><label class="auto-switch"><input type="checkbox" id="autoNext" checked> Auto-try next link</label><button class="btn small" id="nextSource">⇄ Try next source</button><button class="btn small" id="copyUrl">Copy stream URL</button><button class="btn small" id="external">Open stream URL</button><button class="btn small" id="vlcCurrent" title="Download an M3U file for VLC">▶ Open in VLC (.m3u)</button><button class="btn small" id="vlcAll" title="Export all links for this channel as a VLC playlist">⇩ All links for VLC</button><button class="btn small" id="fullScreen">⛶ Fullscreen</button></div></details><details class="source-panel"><summary>Channel stream links <span id="sourceCount" class="muted"></span></summary><div id="sources" class="source-list"><div class="muted">Select a channel first.</div></div><form id="sourceForm" class="source-form"><input id="sourceInput" type="url" placeholder="Add alternative https://...m3u8 URL" required><button class="btn small" type="submit">Add link</button></form></details><div class="note" id="vlcHelp"><strong>VLC fallback:</strong> If browser playback fails, click <strong>Open in VLC (.m3u)</strong>, then open the downloaded playlist with VLC. For multiple stream URLs, choose <strong>All links for VLC</strong>. VLC must be installed; it opens as a separate app and may play formats blocked by browsers. It cannot repair offline, expired, paywalled or geo-restricted streams.</div><div class="note" id="natureExtra" hidden><strong>Wildlife & science viewing:</strong> Browse the free nature, outdoor, education and documentary feeds below. For an official free wildlife documentary service, <a href="https://www.earthtouch.tv/home/" target="_blank" rel="noopener noreferrer" style="color:#a8c7ff">visit Earth Touch TV ↗</a> (availability varies by platform and country). <strong>Discovery Channel and Animal Planet</strong> are not included as free channels unless an authorized stream becomes available.</div><div class="note" id="movieExtra" hidden><strong>Prefer a movie you can choose yourself?</strong> <a href="https://watch.plex.tv/" target="_blank" rel="noopener noreferrer" style="color:#a8c7ff">Browse free on-demand movies on Plex ↗</a>. Plex opens in its own official player; titles and availability vary by country. These IPTV feeds are live channels, not on-demand movies.</div><div class="note">Streams are provided by independent broadcasters. Playback depends on availability, region restrictions, browser support, and CORS. Automatic source switching tries each available URL once when a link fails, but cannot bypass broadcaster restrictions. Use streams you are authorized to watch. Adult-labelled channels are filtered by name/category, but automatic filtering cannot guarantee that all programming is age-appropriate. Review channels before children watch.</div></div></div></section><aside class="panel directory" aria-labelledby="explore">
+  <div class="directory-head">
+    <div class="section-head">
+      <h3 id="explore">Explore channels</h3>
+      <span id="count" class="count" role="status" aria-label="Channel count">0</span>
+      <button class="library" type="button" data-tab="custom" aria-controls="channels" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16m5-16v16m5-15 5 15"/></svg>
+        My Library
+      </button>
+    </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg>
+      <input class="search" type="search" id="search" aria-label="Search channels" placeholder="Search channels" autocomplete="off">
+    </div>
+    <div class="sections" role="group" aria-label="Browse channels">
+      <button type="button" data-section="live" aria-pressed="true" aria-controls="region channels">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8M10 8l5 3-5 3z"/></svg>Live TV
+      </button>
+      <button type="button" data-section="movies" aria-pressed="false" aria-controls="region channels">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10 2 6l18-4 1 4zM7 5l3 3m3-4 3 3"/></svg>Movies
+      </button>
+      <button type="button" data-section="kids" aria-pressed="false" aria-controls="region channels">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 10h.1m6.8 0h.1M8 14q4 5 8 0M12 2.5q-3 3.5 1 4"/></svg>Kids
+      </button>
+      <button type="button" data-section="discovery" aria-pressed="false" aria-controls="region channels">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16.8 7.2-3 6.6-6.6 3 3-6.6z"/></svg>Discovery
+      </button>
+    </div>
+    <div class="filter" id="filter">
+      <label for="region" id="filterLabel">Country</label>
+      <select id="region" aria-controls="channels"></select>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <div class="tabs" role="group" aria-label="Channel lists">
+      <button type="button" class="tab active" data-tab="all" aria-pressed="true" aria-controls="channels">All channels</button>
+      <button type="button" class="tab" data-tab="favorites" aria-pressed="false" aria-controls="channels">My Favourites</button>
+      <button type="button" class="tab" data-tab="global" aria-pressed="false" aria-controls="channels">Global Favourites</button>
+    </div>
+    <div class="cloud-controls"><button id="reloadGlobal" class="btn small">↻ Refresh global</button><button id="adminLoginBtn" class="btn small" hidden>Admin sign in</button><a id="showPublishing" href="#globalPublishing" hidden>Show publishing controls ↑</a><button id="adminLogoutBtn" class="btn small" hidden>Sign out</button></div><div id="cloudStatus" class="status"></div><div id="loadStatus" class="status">Loading playlist…</div></div><div id="channels" class="channels"></div></aside></main><footer class="footer">Playlist data: <a style="color:#a8c7ff" href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org/iptv</a> • No subscription, DRM bypass, or paid TV access included. This app does not host video content. Saved links and favourites remain in this browser.</footer></div>
+<div class="overlay" id="adminWrap"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><h2 id="adminTitle">OpenWave administrator</h2><p class="muted">Only approved administrators can edit Global Favourites.</p><form id="adminForm"><div class="field"><label for="adminEmail">Email</label><input type="email" id="adminEmail" autocomplete="username" required></div><div class="field"><label for="adminPassword">Password</label><input type="password" id="adminPassword" autocomplete="current-password" required></div><a class="reset-link" href="./reset-password.html">Forgot password?</a><div id="adminStatus" class="status" role="status" aria-live="polite"></div><div class="modal-actions"><button type="button" class="btn" id="adminCancel">Cancel</button><button type="submit" class="btn primary">Sign in</button></div></form></div></div><div class="overlay" id="modalWrap"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Add a source</h2><div class="muted">Import a public M3U playlist or add one direct stream. Choose Live TV to browse by country. Find your imports in My Library.</div><div class="field"><label for="addType">Source type</label><select id="addType"><option value="playlist">M3U / M3U8 playlist URL</option><option value="stream">Single stream URL</option><option value="paste">Paste playlist text</option></select></div><div class="field" id="nameField"><label for="addName">Channel or playlist name</label><input id="addName" placeholder="My channel / My playlist"></div><div class="field" id="urlField"><label for="addUrl">URL</label><input id="addUrl" placeholder="https://example.com/list.m3u"></div><div class="field" id="pasteField" hidden><label for="pasteText">M3U text</label><textarea id="pasteText" rows="7" style="width:100%;background:#10192b;color:#fff;border:1px solid #405170;border-radius:10px;padding:10px" placeholder="#EXTM3U&#10;#EXTINF:-1,Example Channel&#10;https://example.com/live.m3u8"></textarea></div><div class="status" id="addStatus"></div><div class="modal-actions"><button class="btn" id="closeModal">Cancel</button><button class="btn primary" id="saveSource">Import</button></div></div></div>
 <script src="./cloud-config.js"></script><script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script><script>
 (()=>{'use strict';
 let deferredInstallPrompt=null;
@@ -196,14 +281,14 @@ function showAdminControls(){
   : shared ? 'Already in Global Favourites.' : 'Adds this channel to Global Favourites for everyone.';
 }
 async function reloadGlobal(){
- if(!cloudReady){cloudMessage('Global Favourites awaits cloud setup; My Favourites still works.');if(state.tab==='global'){categories();render()}return}
+ if(!cloudReady){cloudMessage('Global Favourites awaits cloud setup; My Favourites still works.');if(state.tab==='global')render();return}
  try{
  const rows=await cloudFetch('/rest/v1/openwave_global_channels?select=id,channel_key,name,stream_url,stream_urls,logo,category,country,created_at&order=created_at.desc');
  globalChannels=(Array.isArray(rows)?rows:[]).filter(r=>String(r.stream_url||'').startsWith('http')).map(r=>({
   key:r.channel_key,globalId:r.id,name:r.name,id:'',logo:r.logo||'',group:r.category||'Global',country:r.country||'',source:'Global Favourites',url:r.stream_url,urls:[r.stream_url,...(Array.isArray(r.stream_urls)?r.stream_urls:[])]
  })).filter(c=>!adultPattern.test([c.name,c.group].join(' ')));
  cloudMessage((isGlobalAdmin?'Admin signed in. ':'')+'Global Favourites: '+globalChannels.length+' shared channels');
- if(state.tab==='global'){categories();render()}showAdminControls();
+ if(state.tab==='global'||state.tab==='favorites')render();showAdminControls();
  }catch(e){cloudMessage('Could not load global list: '+e.message,true)}
 }
 async function checkAdmin(){
@@ -276,17 +361,215 @@ function channelKey(c){return (c.id?'id:'+c.id:'name:'+c.name.toLowerCase().repl
 const adultPattern=/(?:^|[^a-z0-9])(?:adult|xxx|porn|porno|pornography|erotic|erotica|sex|sexy|18\+|18plus|nsfw|playboy|hustler|brazzers|penthouse|redlight|red light|babes|nude|nudity)(?:$|[^a-z0-9])/i;
 function safeRows(rows){return rows.filter(c=>!adultPattern.test([c.name,c.id,c.group].join(' ')))}
 function groupChannels(rows){const map=new Map();for(const row of rows){if(!row.url)continue;let key=channelKey(row),item=map.get(key);if(!item){item={...row,key,urls:[]};map.set(key,item)}if(!item.urls.includes(row.url))item.urls.push(row.url);if(!item.logo&&row.logo)item.logo=row.logo}return [...map.values()]}
-function customGroup(){return groupChannels(safeRows(state.customChannels||[]))}
-function allCatalog(){return groupChannels(safeRows([...catalog,...state.customChannels]))}
-function activeList(){return state.tab==='global'?globalChannels:state.tab==='custom'?customGroup():state.tab==='favorites'?allCatalog().filter(c=>state.favorites.includes(c.key)):allCatalog()}
-function render(){const q=$('search').value.trim().toLowerCase(),cat=$('category').value;visible=activeList().filter(c=>(!q||[c.name,c.id,c.group,c.country].join(' ').toLowerCase().includes(q))&&(!cat||c.group===cat));$('count').textContent=visible.length.toLocaleString()+' channels';const box=$('channels');box.replaceChildren();if(!visible.length){const el=document.createElement('div');el.className='empty';el.textContent=state.tab==='global'?'No channels have been published to Global Favourites yet.':'No channels found. Try another country, search or playlist.';box.append(el);return;}renderMore()}
-function renderMore(){const box=$('channels'),start=box.children.length,end=Math.min(start+pageSize,visible.length),frag=document.createDocumentFragment();for(let i=start;i<end;i++){let c=visible[i];let root=document.createElement('div');root.className='channel'+(current?.key===c.key?' selected':'');let img=document.createElement('div');img.className='logo';img.textContent='◉';if(c.logo&&/^https:\/\//.test(c.logo)){const picture=new Image();picture.loading='lazy';picture.referrerPolicy='no-referrer';picture.src=c.logo;picture.alt='';picture.onerror=()=>picture.remove();img.textContent='';img.append(picture)}let info=document.createElement('div');info.className='ch-info';let title=document.createElement('div');title.className='ch-title';title.textContent=c.name;let sub=document.createElement('div');sub.className='ch-sub';sub.textContent=(c.group||'General')+' · '+c.urls.length+' link'+(c.urls.length>1?'s':'');info.append(title,sub);let star=document.createElement('button');star.className='star'+(state.favorites.includes(c.key)?' on':'');star.textContent=state.favorites.includes(c.key)?'★':'☆';star.title='Toggle favourite';star.onclick=e=>{e.stopPropagation();toggleFav(c)};root.append(img,info,star);root.onclick=()=>selectChannel(c);frag.append(root)}box.append(frag)}
+// Keep the old playlist IDs and channel keys so existing browser data remains usable.
+const sections = {
+  live: {
+    label: 'Country', initial: DEFAULT,
+    choices: [['world','Worldwide'],['lk','Sri Lanka'],['in','India'],['ae','UAE'],['gb','UK'],['us','USA'],['pk','Pakistan'],['au','Australia']]
+  },
+  movies: {
+    label: 'Genre', initial: 'movies-all',
+    choices: [['movies-all','All Movies'],['classic','Classic Movies'],['comedy','Comedy']]
+  },
+  kids: {
+    label: 'Type', initial: 'cartoons',
+    choices: [['cartoons','All Kids'],['animation','Cartoons'],['kids','Kids TV'],['family','Family']]
+  },
+  discovery: {
+    label: 'Topic', initial: 'nature-all',
+    choices: [['nature-all','All Discovery'],['outdoor','Wildlife'],['documentary','Documentaries'],
+      ['science','Science'],['education','Education'],['travel','Travel'],['culture','History & Culture']]
+  }
+};
+const combinedFeeds = new Map([
+  ['movies-all',['movies','classic','comedy']],
+  ['cartoons',['animation','kids','family']],
+  ['nature-all',['documentary','outdoor','education','science','travel','culture']]
+]);
+const categoryFeeds = new Set([...combinedFeeds.values()].flat());
+const sectionButtons = [...document.querySelectorAll('[data-section]')];
+const listButtons = [...document.querySelectorAll('[data-tab]')];
+const localFavourites = new Map();
+let checkedSavedPlaylists = false;
+let loadSequence = 0;
+let isLoading = false;
+let loadMessage = '';
+let loadError = false;
+
+function sectionFor(region) {
+  if (/^[a-z]{2}$/.test(region) || region === 'world') return 'live';
+  return Object.keys(sections).find(name => sections[name].choices.some(([id]) => region === id));
+}
+
+function restoreBrowseState() {
+  if (!listButtons.some(b => b.dataset.tab === state.tab)) state.tab = 'all';
+  if (state.region === 'custom' && state.tab === 'all') state.tab = 'custom';
+  if (state.region === 'movies') state.region = 'movies-all';
+  if (!sectionFor(state.region)) state.region = DEFAULT;
+  const previous = state.browseChoices;
+  state.browseChoices = {};
+  for (const [name,section] of Object.entries(sections)) {
+    const saved = previous?.[name];
+    state.browseChoices[name] = sectionFor(saved) === name ? saved : section.initial;
+  }
+  state.browseChoices[sectionFor(state.region)] = state.region;
+}
+
+function countryName(code) {
+  try {
+    return new Intl.DisplayNames(['en'], {type:'region'}).of(code.toUpperCase());
+  } catch { return code.toUpperCase(); }
+}
+
+function updateDirectory() {
+  const browsing = state.tab === 'all';
+  const name = sectionFor(state.region);
+  const section = sections[name];
+  for (const button of sectionButtons) {
+    button.setAttribute('aria-pressed', String(browsing && button.dataset.section === name));
+  }
+  for (const button of listButtons) {
+    const active = state.tab === button.dataset.tab;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  }
+  $('filter').hidden = !browsing;
+  $('filterLabel').textContent = section.label;
+  const options = section.choices.map(([id,label]) => new Option(label,id));
+  if (name === 'live') {
+    if (!section.choices.some(([id]) => id === state.region)) {
+      options.push(new Option(countryName(state.region), state.region));
+    }
+    options.push(new Option('Other countries…','other'));
+  }
+  $('region').replaceChildren(...options);
+  $('region').value = state.region;
+  $('movieExtra').hidden = !browsing || name !== 'movies';
+  $('natureExtra').hidden = !browsing || name !== 'discovery';
+  const searchLabel = {all:'Search channels', favorites:'Search My Favourites', global:'Search Global Favourites', custom:'Search My Library'}[state.tab];
+  $('search').placeholder = searchLabel;
+  $('search').setAttribute('aria-label', searchLabel);
+  status(browsing ? loadMessage : '', browsing && loadError ? 'error' : '');
+}
+
+function showList(tab) {
+  state.tab = tab;
+  $('search').value = '';
+  save();
+  updateDirectory();
+  render();
+  if (tab === 'global') reloadGlobal();
+}
+
+function chooseFeed(region) {
+  if (region === 'other') {
+    const entered = prompt('Enter a two-letter country code, for example DE for Germany or FR for France.');
+    const code = entered?.trim().toLowerCase();
+    if (!code || !/^[a-z]{2}$/.test(code)) {
+      $('region').value = state.region;
+      if (entered !== null) status('Enter a two-letter country code.', 'error');
+      return;
+    }
+    region = code === 'uk' ? 'gb' : code;
+  }
+  state.tab = 'all';
+  $('search').value = '';
+  if (state.region === region && (catalog.length || isLoading)) {
+    showList('all');
+    return;
+  }
+  loadRegion(region);
+}
+
+function customGroup() { return groupChannels(safeRows(state.customChannels || [])); }
+
+// Resolve locally starred keys across sections without downloading extra playlists.
+function rememberStars(rows) {
+  if (!state.favorites.length) return;
+  const wanted = new Set(state.favorites);
+  for (const channel of rows) {
+    if (wanted.has(channel.key)) localFavourites.set(channel.key,channel);
+  }
+}
+
+function favouriteChannels() {
+  rememberStars(globalChannels);
+  rememberStars(customGroup());
+  rememberStars(catalog);
+  if (!checkedSavedPlaylists && state.favorites.some(key => !localFavourites.has(key))) {
+    checkedSavedPlaylists = true;
+    const prefix = 'openwave_playlist_';
+    try {
+      for (let i=0; i<localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key?.startsWith(prefix)) continue;
+        const id = key.slice(prefix.length);
+        const country = /^[a-z]{2}$/.test(id) ? id : '';
+        const rows = safeRows(parseM3U(localStorage.getItem(key) || '', 'Saved playlist',country));
+        const remaining = new Set(state.favorites.filter(k => !localFavourites.has(k)));
+        rememberStars(groupChannels(rows.filter(row => remaining.has(channelKey(row)))));
+        if (state.favorites.every(k => localFavourites.has(k))) break;
+      }
+    } catch { /* Private browsing may limit access to the local playlist cache. */ }
+  }
+  return state.favorites.map(key => localFavourites.get(key)).filter(Boolean);
+}
+
+function activeList() {
+  switch (state.tab) {
+    case 'custom': return customGroup();
+    case 'global': return globalChannels;
+    case 'favorites': return favouriteChannels();
+    default: return catalog;
+  }
+}
+
+function render() {
+  const query = $('search').value.trim().toLowerCase();
+  const list = activeList();
+  visible = query ? list.filter(c => [c.name,c.id,c.group,c.country,c.source].join(' ').toLowerCase().includes(query)) : list;
+  const count = visible.length.toLocaleString();
+  $('count').textContent = count;
+  $('count').setAttribute('aria-label', count + (visible.length === 1 ? ' channel' : ' channels'));
+  const box = $('channels');
+  box.replaceChildren();
+  const waiting = state.tab === 'all' && isLoading;
+  box.setAttribute('aria-busy',String(waiting));
+  if (waiting) return;
+  if (visible.length) return renderMore();
+  const empty = document.createElement('div');
+  empty.className = 'empty';
+  const messages = {
+    all: loadError ? 'Try another selection or refresh the list.' : 'No channels available in this selection.',
+    custom: 'Your library is empty. Use Add playlist / stream to import channels.',
+    favorites: state.favorites.length ? 'Open the original playlist to load your saved channels.' : 'Tap the star beside a channel to save it here.',
+    global: 'No channels have been published to Global Favourites yet.'
+  };
+  empty.textContent = query && list.length ? 'No matching channels. Try another search.' : messages[state.tab];
+  box.append(empty);
+}
+
+// On compact layouts the page scrolls instead of the directory panel.
+window.addEventListener('scroll',()=>{
+  if(window.innerWidth>900)return;
+  const box=$('channels');
+  if(box.children.length<visible.length && box.getBoundingClientRect().bottom<window.innerHeight+450)renderMore();
+},{passive:true});
+function renderMore(){const box=$('channels'),start=box.children.length,end=Math.min(start+pageSize,visible.length),frag=document.createDocumentFragment();for(let i=start;i<end;i++){let c=visible[i];let root=document.createElement('div');root.className='channel'+(current?.key===c.key?' selected':'');let img=document.createElement('div');img.className='logo';img.textContent='◉';if(c.logo&&/^https:\/\//.test(c.logo)){const picture=new Image();picture.loading='lazy';picture.referrerPolicy='no-referrer';picture.src=c.logo;picture.alt='';picture.onerror=()=>picture.remove();img.textContent='';img.append(picture)}let info=document.createElement('div');info.className='ch-info';let title=document.createElement('div');title.className='ch-title';title.textContent=c.name;let sub=document.createElement('div');sub.className='ch-sub';sub.textContent=(c.group||'General').split(';').join(' · ')+' · '+c.urls.length+' link'+(c.urls.length>1?'s':'');info.append(title,sub);let star=document.createElement('button');star.className='star'+(state.favorites.includes(c.key)?' on':'');star.textContent=state.favorites.includes(c.key)?'★':'☆';star.title='Toggle favourite';star.onclick=e=>{e.stopPropagation();toggleFav(c)};root.append(img,info,star);root.onclick=()=>selectChannel(c);frag.append(root)}box.append(frag)}
 $('channels').onscroll=()=>{let e=$('channels');if(e.scrollTop+e.clientHeight>e.scrollHeight-450&&e.children.length<visible.length)renderMore()};
-function categories(){const selected=$('category').value;let cats=[...new Set(activeList().map(c=>c.group||'General'))].sort((a,b)=>a.localeCompare(b));$('category').replaceChildren(new Option('All categories',''),...cats.map(c=>new Option(c,c)));$('category').value=cats.includes(selected)?selected:''}
-function toggleFav(c){state.favorites=state.favorites.includes(c.key)?state.favorites.filter(k=>k!==c.key):[...state.favorites,c.key];save();updateFavButton();render()}
+function toggleFav(c){
+  if(state.favorites.includes(c.key)){
+    state.favorites=state.favorites.filter(key=>key!==c.key);
+    localFavourites.delete(c.key);
+  }else{
+    state.favorites.push(c.key);
+    localFavourites.set(c.key,c);
+  }
+  save();updateFavButton();render();
+}
 function updateFavButton(){$('favCurrent').textContent=current&&state.favorites.includes(current.key)?'★ Favourited':'☆ Favourite'}
 function sourcesFor(c){return [...new Set([...(state.alternates[c.key]||[]),...c.urls])].filter(clean)}
-function selectChannel(c){current=c;sourceIndex=0;attempted.clear();failedSources.clear();$('playingTitle').textContent=c.name;$('playingSub').textContent=(c.country||'Worldwide').toUpperCase()+' · '+c.group;updateFavButton();showAdminControls();playCurrent();render()}
+function selectChannel(c){current=c;sourceIndex=0;attempted.clear();failedSources.clear();$('playingTitle').textContent=c.name;$('playingSub').textContent=(c.country||'Worldwide').toUpperCase()+' · '+(c.group||'General').split(';').join(' · ');updateFavButton();showAdminControls();playCurrent();render()}
 function updateSources(){const wrap=$('sources');wrap.replaceChildren();if(!current){wrap.textContent='Select a channel first.';return}let arr=sourcesFor(current);$('sourceCount').textContent='('+arr.length+')';arr.forEach((url,i)=>{let el=document.createElement('div');el.className='source-item'+(i===sourceIndex?' active':'');let label=document.createElement('span');label.className='source-tag';label.textContent=failedSources.has(url)?'✕ FAILED':i===sourceIndex?'● ACTIVE':'LINK '+(i+1);if(failedSources.has(url))label.style.color='var(--red)';let txt=document.createElement('span');txt.className='source-url';txt.title=url;txt.textContent=url;let go=document.createElement('button');go.className='btn small';go.textContent='Play';go.onclick=()=>{attempted.clear();failedSources.delete(url);sourceIndex=i;playCurrent()};el.append(label,txt,go);wrap.append(el)})}
 function destroyHls(){if(startupTimer){clearTimeout(startupTimer);startupTimer=null}if(hls){const old=hls;hls=null;old.destroy()}const v=$('video');v.pause();v.removeAttribute('src');v.load()}
 function sourceFailed(reason,id){if(id!==attemptId||!current)return;const urls=sourcesFor(current),failed=urls[sourceIndex];if(failed)failedSources.add(failed);if(startupTimer){clearTimeout(startupTimer);startupTimer=null}if(state.autoNext){const next=urls.findIndex((u,i)=>i!==sourceIndex&&!attempted.has(u));if(next>=0){playStatus('Link '+(sourceIndex+1)+' failed ('+reason+'). Trying link '+(next+1)+' of '+urls.length+'…');sourceIndex=next;playCurrent();return}}destroyHls();attemptId++;updateSources();playStatus(urls.length>1?'No working browser-compatible link found after '+attempted.size+' attempt(s). You can retry a source or choose Open in VLC (.m3u) below.':'Stream unavailable ('+reason+'). Only one link is listed. You can add a source or choose Open in VLC (.m3u) below.','error')}
@@ -321,59 +604,113 @@ $('vlcAll').onclick=()=>downloadVlcPlaylist(true);
 
 $('fullScreen').onclick=()=>{let v=$('video');if(v.requestFullscreen)v.requestFullscreen().catch(()=>{})};
 $('sourceForm').onsubmit=e=>{e.preventDefault();if(!current)return playStatus('Choose a channel first.','error');let url=clean($('sourceInput').value);if(!url)return playStatus('Enter a valid http(s) URL.','error');let arr=state.alternates[current.key]||[];if(!arr.includes(url))arr.unshift(url);state.alternates[current.key]=arr;save();$('sourceInput').value='';sourceIndex=0;attempted.clear();failedSources.clear();updateSources();playCurrent()};
-async function loadRegion(region){state.region=region;save();catalog=[];$('region').value=region;$('movieExtra').hidden=!['movies-all','movies','classic','comedy','documentary'].includes(region);$('natureExtra').hidden=!['nature-all','outdoor','education','science','travel','culture'].includes(region);status('Loading channel list…');$('statusBadge').textContent='Loading';if(region==='custom'){status('Showing your saved streams');$('statusBadge').textContent='My streams';categories();render();return}if(region==='other'){let code=prompt('Enter a two-letter country code, for example: de, fr, ca, nz');if(!code||! /^[a-z]{2}$/i.test(code.trim())){loadRegion(DEFAULT);return}region=code.trim().toLowerCase();state.region=region;save()}const categoryPlaylists={kids:'kids',animation:'animation',family:'family',movies:'movies',classic:'classic',comedy:'comedy',documentary:'documentary',outdoor:'outdoor',education:'education',science:'science',travel:'travel',culture:'culture'};
-const playlistURL=name=>'https://iptv-org.github.io/iptv/categories/'+name+'.m3u';
-let requests=region==='nature-all'?['documentary','outdoor','education','science','travel','culture'].map(name=>({name,url:playlistURL(name)})):
-region==='movies-all'?['movies','classic','comedy','documentary'].map(name=>({name,url:playlistURL(name)})):
-region==='cartoons'?['animation','kids','family'].map(name=>({name,url:playlistURL(name)})):
-categoryPlaylists[region]?[{name:region,url:playlistURL(region)}]:
-[{name:region,url:region==='world'?'https://iptv-org.github.io/iptv/index.m3u':'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/'+(region==='gb'?'uk':region)+'.m3u'}];
-const bundledCodes=['lk','in','ae','us','pk','au'];
-const fetchWithTimeout=async (url,ms=14000)=>{
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
- try{const response=await fetch(url,{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);const body=await response.text();if(!body.includes('#EXTINF'))throw Error('Playlist empty');return body}finally{clearTimeout(timer)}
+function feedRequests(region) {
+  const ids = combinedFeeds.get(region) || (categoryFeeds.has(region) ? [region] : null);
+  if (ids) return ids.map(name => ({name,url:'https://iptv-org.github.io/iptv/categories/'+name+'.m3u'}));
+  const url = region === 'world' ? 'https://iptv-org.github.io/iptv/index.m3u'
+    : 'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/'+(region === 'gb' ? 'uk' : region)+'.m3u';
+  return [{name:region,url}];
+}
+
+async function loadRegion(region) {
+  const requestId = ++loadSequence;
+  state.region = region;
+  state.browseChoices[sectionFor(region)] = region;
+  save();
+  catalog = [];
+  isLoading = true;
+  loadMessage = 'Loading channels…';
+  loadError = false;
+  updateDirectory();
+  render();
+  const bundledCodes = ['lk','in','ae','us','pk','au'];
+  const fetchPlaylist = async ({name,url}) => {
+    const local = categoryFeeds.has(name) ? './playlists/categories/'+name+'.m3u'
+      : bundledCodes.includes(name) ? './playlists/'+name+'.m3u' : null;
+    const key = 'openwave_playlist_'+name;
+    for (const source of local ? [local,url] : [url]) {
+      if (requestId !== loadSequence) throw new Error('Selection changed');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(),14000);
+      try {
+        const response = await fetch(source,{cache:'no-store',signal:controller.signal});
+        if (!response.ok) continue;
+        const body = await response.text();
+        if (!body.includes('#EXTINF')) continue;
+        if (body.length < 1000000 && requestId === loadSequence) {
+          try { localStorage.setItem(key,body); } catch {}
+        }
+        return {body,cached:false};
+      } catch {
+        // Try the public feed or the last saved copy.
+      } finally { clearTimeout(timer); }
+    }
+    try {
+      const body = localStorage.getItem(key);
+      if (body?.includes('#EXTINF')) return {body,cached:true};
+    } catch {}
+    throw new Error('Playlist unavailable');
+  };
+
+  const readFeed = async item => {
+    const {body,cached} = await fetchPlaylist(item);
+    const country = /^[a-z]{2}$/.test(item.name) ? item.name : '';
+    return {rows:parseM3U(body,'iptv-org '+item.name,country),cached};
+  };
+  try {
+    let results = await Promise.allSettled(feedRequests(region).map(readFeed));
+    if (requestId !== loadSequence) return;
+    const rowsFrom = entries => entries.flatMap(r => r.status === 'fulfilled' ? r.value.rows : []);
+    let rows = rowsFrom(results);
+    let fallback = false;
+    // Only Worldwide may fall back to regional TV. Keep unrelated feeds out of Kids and other sections.
+    if (!rows.length && region === 'world') {
+      results = await Promise.allSettled(bundledCodes.flatMap(feedRequests).map(readFeed));
+      if (requestId !== loadSequence) return;
+      rows = rowsFrom(results);
+      fallback = true;
+    }
+    if (!rows.length) throw new Error('No data');
+    const safe = safeRows(rows);
+    catalog = groupChannels(safe);
+    rememberStars(catalog);
+    const notices = [];
+    if (fallback) notices.push('Showing available regional channels.');
+    if (results.some(r => r.status === 'rejected')) notices.push('Some playlists are unavailable.');
+    if (results.some(r => r.value?.cached)) notices.push('Using a saved playlist.');
+    if (safe.length < rows.length) notices.push('Adult-labelled channels filtered.');
+    loadMessage = notices.join(' ');
+  } catch {
+    if (requestId !== loadSequence) return;
+    loadError = true;
+    loadMessage = 'Could not load this playlist. Check your connection and try again.';
+  }
+  isLoading = false;
+  if (state.tab === 'all') status(loadMessage,loadError ? 'error' : '');
+  if (state.tab === 'all' || state.tab === 'favorites') render();
+}
+
+for (const button of sectionButtons) {
+  button.onclick = () => chooseFeed(state.browseChoices[button.dataset.section]);
+}
+for (const button of listButtons) {
+  const tab = button.dataset.tab;
+  button.onclick = () => showList(tab === 'custom' && state.tab === 'custom' ? 'all' : tab);
+}
+$('search').oninput = render;
+$('region').onchange = e => chooseFeed(e.target.value);
+$('refreshBtn').onclick = () => {
+  if (state.tab === 'global') return reloadGlobal();
+  if (state.tab === 'custom') return render();
+  loadRegion(state.region);
 };
-const cachedPlaylist=key=>{try{return localStorage.getItem('openwave_playlist_'+key)||''}catch{return ''}};
-const cachePlaylist=(key,body)=>{try{if(body.length<1000000)localStorage.setItem('openwave_playlist_'+key,body)}catch{}};
-const fetchPlaylist=async (item)=>{
- const categoryNames=['animation','kids','family','movies','classic','comedy','documentary','outdoor','education','science','travel','culture'];const localCandidate=categoryNames.includes(item.name)?'./playlists/categories/'+item.name+'.m3u':bundledCodes.includes(item.name)?'./playlists/'+item.name+'.m3u':null;
- const sources=localCandidate?[localCandidate,item.url]:[item.url];
- let lastError;
- for(const url of sources){
-  try{const body=await fetchWithTimeout(url);cachePlaylist(item.name,body);return {body,backup:url.startsWith('./'),cached:false}}catch(e){lastError=e}
- }
- const old=cachedPlaylist(item.name);
- if(old.includes('#EXTINF'))return {body:old,backup:true,cached:true};
- throw Error(item.name+': '+(lastError?.message||'network unavailable'));
-};
-try{
- let results=await Promise.allSettled(requests.map(async item=>{
-  const data=await fetchPlaylist(item);
-  const rows=parseM3U(data.body,'iptv-org '+item.name,['nature-all','outdoor','education','science','travel','culture','movies-all','movies','classic','comedy','documentary','cartoons','kids','animation','family','world'].includes(region)?'':region);
-  return {rows,backup:data.backup,cached:data.cached}
- }));
- let rows=results.flatMap(r=>r.status==='fulfilled'?r.value.rows:[]);
- let fallback=false;
- if(!rows.length && (region==='world'||region==='cartoons'||region==='movies-all'||region==='nature-all')){
-  const extra=await Promise.allSettled(bundledCodes.map(name=>fetchPlaylist({name,url:'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/'+name+'.m3u'})));
-  rows=extra.flatMap((r,i)=>r.status==='fulfilled'?parseM3U(r.value.body,'Bundled '+bundledCodes[i],bundledCodes[i]):[]);
-  fallback=rows.length>0;
- }
- if(!rows.length)throw Error(results.map(r=>r.status==='rejected'?r.reason.message:'').filter(Boolean).join('; ')||'No channels available');
- catalog=safeRows(rows);
- const removed=rows.length-catalog.length;
- const missing=results.filter(r=>r.status==='rejected').length;
- const backup=results.some(r=>r.status==='fulfilled'&&r.value.backup);
- status('Loaded '+groupChannels(catalog).length.toLocaleString()+' channels.'+(fallback?' Showing backup international channels; selected category feed is currently unreachable.':backup?' Using a same-site or saved playlist backup.':'')+(missing&&!fallback?' '+missing+' external playlist(s) unavailable.':'')+(removed?' '+removed+' adult-labelled entries excluded.':''));
- $('statusBadge').textContent=fallback?'Backup channels':region==='nature-all'?'Nature & Discovery':region==='movies-all'?'Free Movies':region==='cartoons'?'Cartoons & Kids':categoryPlaylists[region]?region[0].toUpperCase()+region.slice(1):region==='world'?'Worldwide':region.toUpperCase();
- categories();render();
-}catch(e){status('Channel list unavailable: '+e.message+'. Check internet access or select another country.','error');$('statusBadge').textContent='Unavailable';categories();render()}}
-$('region').value=['nature-all','outdoor','education','science','travel','culture','movies-all','movies','classic','comedy','documentary','cartoons','animation','kids','family','lk','in','ae','gb','us','pk','au','world','custom'].includes(state.region)?state.region:'other';$('region').onchange=e=>loadRegion(e.target.value);$('refreshBtn').onclick=()=>loadRegion(state.region);$('natureBtn').onclick=()=>{state.tab='all';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='all'));$('search').value='';$('category').value='';loadRegion('nature-all')};$('movieBtn').onclick=()=>{state.tab='all';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='all'));$('search').value='';$('category').value='';loadRegion('movies-all')};$('cartoonBtn').onclick=()=>{state.tab='all';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='all'));$('search').value='';$('category').value='';loadRegion('cartoons')};$('search').oninput=render;$('category').onchange=render;
-document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{state.tab=el.dataset.tab;save();document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===state.tab));categories();render();if(state.tab==='global')reloadGlobal()});
+
 function modal(open){$('modalWrap').classList.toggle('open',open);$('addStatus').textContent=''}$('addBtn').onclick=()=>modal(true);$('closeModal').onclick=()=>modal(false);$('modalWrap').onclick=e=>{if(e.target===$('modalWrap'))modal(false)};document.addEventListener('keydown',e=>{if(e.key==='Escape')modal(false)});
 function addType(){const t=$('addType').value;$('urlField').hidden=t==='paste';$('pasteField').hidden=t!=='paste';$('nameField').hidden=t==='paste'}$('addType').onchange=addType;addType();
-$('saveSource').onclick=async()=>{let type=$('addType').value,name=$('addName').value.trim()||'My stream',url=clean($('addUrl').value),msg=$('addStatus');if(type!=='paste'&&!url){msg.textContent='Please enter an http(s) URL.';msg.className='status error';return}try{let rows=[];if(type==='stream'){rows=[{name,id:'',logo:'',group:'Custom',country:'',source:'Custom',url}]}else{let content=type==='paste'?$('pasteText').value:await (async()=>{let r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.text()})();rows=parseM3U(content,name,'');if(!rows.length)throw Error('No stream URLs found in the playlist.')}let existing=new Set(state.customChannels.map(c=>c.url+'|'+c.name));let added=0;for(let row of rows){if(!existing.has(row.url+'|'+row.name)){state.customChannels.push(row);added++}}save();modal(false);state.tab='custom';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab==='custom'));categories();render();status('Imported '+added+' channel entries. They are saved in this browser.');$('addName').value='';$('addUrl').value='';$('pasteText').value=''}catch(e){msg.className='status error';msg.textContent='Import failed: '+e.message+'. Remote playlists may block browser access (CORS). Try pasting M3U text.'}};
-document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===state.tab));loadRegion(state.region==='other'?DEFAULT:state.region);initCloud();
+$('saveSource').onclick=async()=>{let type=$('addType').value,name=$('addName').value.trim()||'My stream',url=clean($('addUrl').value),msg=$('addStatus');if(type!=='paste'&&!url){msg.textContent='Please enter an http(s) URL.';msg.className='status error';return}try{let rows=[];if(type==='stream'){rows=[{name,id:'',logo:'',group:'Custom',country:'',source:'Custom',url}]}else{let content=type==='paste'?$('pasteText').value:await (async()=>{let r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.text()})();rows=parseM3U(content,name,'');if(!rows.length)throw Error('No stream URLs found in the playlist.')}let existing=new Set(state.customChannels.map(c=>c.url+'|'+c.name));let added=0;for(let row of rows){if(!existing.has(row.url+'|'+row.name)){state.customChannels.push(row);added++}}save();modal(false);showList('custom');status('Imported '+added+' channel entries. They are saved in this browser.');$('addName').value='';$('addUrl').value='';$('pasteText').value=''}catch(e){msg.className='status error';msg.textContent='Import failed: '+e.message+'. Remote playlists may block browser access (CORS). Try pasting M3U text.'}};
+restoreBrowseState();
+loadRegion(state.region);
+initCloud();
 })();
 </script>
 <nav class="mobile-nav" aria-label="Mobile navigation">
@@ -386,11 +723,14 @@ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x
 (()=>{const nav=document.querySelector('.mobile-nav');if(!nav)return;
 const buttons=[...nav.querySelectorAll('[data-mobile]')];
 const select=(key)=>buttons.forEach(b=>{const active=b.dataset.mobile===key;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+document.querySelectorAll('[data-section],[data-tab]').forEach(button=>{
+  button.addEventListener('click',()=>select(button.dataset.tab==='favorites'?'favs':'browse'));
+});
 buttons.forEach(button=>button.addEventListener('click',()=>{
 const key=button.dataset.mobile;
 if(key==='add'){document.getElementById('addBtn')?.click();return}
 if(key==='favs'){document.querySelector('[data-tab="favorites"]')?.click();document.querySelector('.directory')?.scrollIntoView({behavior:'smooth',block:'start'});select('favs');return}
-if(key==='browse'){document.querySelector('.directory')?.scrollIntoView({behavior:'smooth',block:'start'});select('browse');return}
+if(key==='browse'){document.querySelector('[data-tab="all"]:not(.active)')?.click();document.querySelector('.directory')?.scrollIntoView({behavior:'smooth',block:'start'});select('browse');return}
 document.querySelector('.player-frame')?.scrollIntoView({behavior:'smooth',block:'start'});select('watch');
 }));
 })();
