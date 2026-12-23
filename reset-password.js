@@ -113,7 +113,7 @@
         if (JSON.parse(localStorage.getItem(key))?.user?.id === updatedId) localStorage.removeItem(key);
       } catch {}
       byId('title').textContent = 'Password updated';
-      byId('intro').textContent = 'Return to OpenWave TV and choose Admin sign in. Use your email and new password.';
+      byId('intro').textContent = 'Return to OpenWave TV and choose Sign in. Use your email and new password.';
       byId('back').textContent = 'Return to OpenWave TV';
       notify();
       byId('back').focus();

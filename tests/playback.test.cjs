@@ -6,7 +6,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const {webcrypto}=require('node:crypto');
 const root=path.resolve(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const html=fs.readFileSync(path.join(root,'classic.html'),'utf8');
 const source=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map(m=>m[1]).find(js=>js.includes('function selectChannel('));
 const first='https://example.invalid/a.m3u8';
