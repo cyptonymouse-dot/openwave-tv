@@ -2,7 +2,7 @@
   "id": "./",
   "name": "OpenWave TV — Live Channels",
   "short_name": "OpenWave TV",
-  "description": "Explore public live TV, cartoons, movies and documentaries.",
+  "description": "Discover movies and series, save a watchlist and watch public live TV.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

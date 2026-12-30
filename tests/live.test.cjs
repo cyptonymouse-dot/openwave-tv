@@ -39,7 +39,7 @@ function fixture({admin=false,guest=false,expired=false}={}){
   });
   ctx.window=ctx;
   const run=s=>vm.runInContext(s,ctx);
-  for(const name of ['icons','media','catalogue','cloud','guide','services','app'])run(read(name+'.js').replace(/boot\(\);checkAccess\(\);\s*$/,''));
+  for(const name of ['icons','media','catalogue','cloud','guide','services','picks','discover','app'])run(read(name+'.js').replace(/hub\.start\(\);\s*boot\(\);checkAccess\(\);\s*$/,''));
   run('snapshot=['+JSON.stringify(fixtureChannel)+'];assemble()');
   const submit=()=>nodes.form.onsubmit({preventDefault(){}});
   return {run,requests,store,nodes,submit};
@@ -156,7 +156,7 @@ test('a new profile has no service links and the setup link waits for confirmati
   assert.equal(store.has('openwave_live_v2.config'),false);
   await submit();
   assert.deepEqual(JSON.parse(store.get('openwave_live_v2.config')).profiles[0].services,['flixtor.vip']);
-  assert.match(run('services.panel()'),/href="https:\/\/flixtor\.vip\/".+target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"/);
+  assert.match(run('services.panel()'),/href="https:\/\/flixtor\.vip\/".+target="_self" rel="noopener noreferrer" referrerpolicy="no-referrer"/);
   assert.equal(run('services.canOpen("flixtor.vip","https://flixtor.vip/")'),true);
   assert.equal(run('services.canOpen("flixtor.vip","https://flixtor.vip.example.org/")'),false);
   assert.equal(requests.length,0);
@@ -214,4 +214,119 @@ test('homepage import offers the shortcut without adding a stream or sending a n
   assert.equal(run('profile.services[0]'),'flixtor.vip');
   assert.equal(run('services.offerHomepage("https://flixtor.vip.example.org/")'),false);
   assert.equal(requests.length,0);
+});
+
+test('Home and discovery work alongside the live player with no channel selection',()=>{
+  const {run,nodes}=fixture({guest:true});
+  run("selected=undefined;go('home')");
+  assert.match(nodes.page.innerHTML,/OpenWave spotlight/);
+  assert.match(nodes.homeLive.innerHTML,/data-do="watch"/);
+  assert.match(nodes.owMovieRow.innerHTML,/Movie picks/);
+  assert.match(nodes.owSeriesRow.innerHTML,/Series picks/);
+  run("go('movies');assemble()");
+  assert.equal(run('scope'),'movies');
+  assert.match(nodes.owGrid.innerHTML,/Margin Call/);
+  run("go('series')");assert.match(nodes.owGrid.innerHTML,/Severance/);
+  assert.doesNotMatch(nodes.owGrid.innerHTML,/Margin Call/);
+  run("go('watch')");assert.equal(nodes.watch.hidden,false);
+  assert.equal(nodes.page.innerHTML,'');
+});
+test('watchlist metadata remains local to the selected profile and cannot publish or sync',async()=>{
+  const {run,nodes,requests,submit,store}=fixture({admin:true});
+  const before=run('JSON.stringify([profile.stars,profile.history,profile.imports,syncKeys(),globalKeys,health,queue])');
+  run("delete profile.watchlist;go('movies');hub.toggle(hub.cleanTitle(openwavePicks[2]));libraryTab='watchlist';go('library')");
+  assert.match(nodes.page.innerHTML,/Margin Call/);
+  assert.equal(run('JSON.stringify([profile.stars,profile.history,profile.imports,syncKeys(),globalKeys,health,queue])'),before);
+  assert.deepEqual(JSON.parse(store.get('openwave_live_v2.config')).profiles[0].watchlist.map(m=>m.id),['tt1615147']);
+  assert.equal(requests.length,0);
+  run('syncAction("saveCloud")');await submit();
+  assert.deepEqual(JSON.parse(requests.at(-1).body),[{channel_key:fixtureChannel.key}]);
+  assert.doesNotMatch(JSON.stringify(requests),/tt1615147|Margin Call|watchlist/);
+  run("const localProfile=profile;profile=newProfile('Another')");
+  assert.equal(run('hub.saved().length'),0);
+  run('profile=localProfile;hub.toggle(hub.saved()[0])');
+  assert.equal(run('hub.saved().length'),0);
+});
+test('Kids mode prevents title search, watchlist, services and discovery network requests',async()=>{
+  const {run,requests,nodes}=fixture();
+  run("profile.services=['flixtor.vip'];profile.watchlist=[openwavePicks[0]];config.kids=true;viewPrefs();go('home')");
+  assert.equal(run('scope'),'watch');
+  assert.equal(run('hub.saved().length'),0);
+  assert.equal(run('services.vipLink()'),'');
+  await run("hub.refresh();hub.runSearch('Example')");
+  run("libraryTab='watchlist';go('library');hub.details(openwavePicks[0]);hub.toggle(openwavePicks[2])");
+  assert.doesNotMatch(nodes.page.innerHTML,/watchlist|flixtor|movies &amp; series/i);
+  assert.equal(run('profile.watchlist.length'),1);
+  assert.equal(requests.length,0);
+});
+test('only public title fields, valid IDs and trailer IDs enter the catalogue and watchlist',()=>{
+  const {run,nodes}=fixture({guest:true});
+  const fake={type:'movie',id:'tt1199998',name:'<img onerror="bad">',genres:['<script>'],poster:'https://bad.example/path',description:'<script>alert(1)</script>',trailer:'bad" onerror="',url:privateURL,imdbRating:98};
+  run('const raw='+JSON.stringify(fake)+', safeTitle=hub.cleanTitle(raw);hub.toggle(safeTitle)');
+  assert.doesNotMatch(run('JSON.stringify(profile.watchlist)'),/bad\.example|private\.example/);
+  assert.doesNotMatch(run('hub.watchlist()'),/<script>|<img onerror|javascript:|url=|https:\/\/bad/);
+  assert.equal(run('safeTitle.imdbRating+safeTitle.trailer'),'');
+  assert.equal(run('hub.titles([raw,raw,{...raw,id:"../bad"},{...raw,id:"tt2222222",genres:["Adult"]}]).length'),1);
+  run("go('movies');hub.details(hub.cleanTitle(openwavePicks[0]))");
+  assert.match(nodes.dialogBody.innerHTML,/youtube\.com\/watch\?v=U2Qp5pL3ovA/);
+  assert.doesNotMatch(nodes.dialogBody.innerHTML,/flixtor/i);
+});
+test('title details show the saved service homepage without embedding a site or sending a title',()=>{
+  const {run,nodes,requests}=fixture();
+  run("profile.services=['flixtor.vip'];go('home');hub.details(hub.cleanTitle(openwavePicks[1]))");
+  assert.match(nodes.dialogBody.innerHTML,/href="https:\/\/flixtor\.vip\/" data-service="flixtor\.vip" target="_self"/);
+  assert.match(nodes.dialogBody.innerHTML,/Copy title/);
+  assert.doesNotMatch(nodes.dialogBody.innerHTML,/<iframe|flixtor.vip\/\?|https:\/\/flixtor.vip\/[a-z]/i);
+  assert.equal(run("services.canOpen('flixtor.vip','https://flixtor.vip/')"),true);
+  run('profile.vipNewTab=true');
+  assert.match(run('services.vipLink()'),/target="_blank"/);
+  assert.equal(requests.length,0);
+});
+test('offline search reports the fallback, clears the filter and rejects pasted credentials',async()=>{
+  const {run,nodes,requests}=fixture();
+  run("go('movies')");
+  await run("hub.runSearch('https://provider.test/private?key=abc')");
+  assert.equal(requests.length,0);
+  await run("hub.runSearch('Margin Call')");
+  assert.equal(requests.length,1);assert.equal(requests[0].credentials,'omit');
+  assert.match(requests[0].url,/\/catalog\/movie\/top\/search=Margin%20Call\.json$/);
+  assert.match(nodes.owGrid.innerHTML,/Margin Call/);assert.doesNotMatch(nodes.owGrid.innerHTML,/Interstellar/);
+  assert.match(nodes.owExtra.innerHTML,/unavailable/);
+  nodes.owInput.value='';nodes.owInput.oninput();assert.match(nodes.owGrid.innerHTML,/Interstellar/);
+});
+test('out-of-order searches do not overwrite newer results or the Live TV view',async()=>{
+  const {run,nodes}=fixture();
+  run("const pending=[];fetch=(url,opts)=>new Promise(resolve=>pending.push({resolve,signal:opts.signal}));go('movies')");
+  const a=run("hub.runSearch('first')");
+  const b=run("hub.runSearch('second')");
+  assert.equal(run('pending[0].signal.aborted'),true);
+  run("pending[1].resolve(Response.json({metas:[{type:'movie',id:'tt1111111',name:'Second result'}]}))");await b;
+  run("pending[0].resolve(Response.json({metas:[{type:'movie',id:'tt1111112',name:'First result'}]}))");await a;
+  assert.match(nodes.owGrid.innerHTML,/Second result/);assert.doesNotMatch(nodes.owGrid.innerHTML,/First result/);
+  const c=run("hub.runSearch('third')");
+  run("go('watch');pending[2].resolve(Response.json({metas:[]}))");await c;
+  assert.equal(nodes.page.innerHTML,'');assert.equal(nodes.watch.hidden,false);
+});
+test('partial results get one matching detail record, keeping unrelated links out of the dialog',async()=>{
+  const {run,nodes}=fixture();
+  run("go('series');const rec={id:'tt9876543',type:'series',name:'Another series'};fetch=async(url,opts)=>{if(!url.endsWith('meta/series/tt9876543.json')||opts.credentials!=='omit')throw Error();return Response.json({meta:{...rec,imdbRating:'8.2',description:'Series plot',genres:['Drama'],trailers:[{type:'Trailer',source:'abcdabcd123'}],poster:'https://bad.example.com'}})}");
+  await run("hub.details(hub.cleanTitle(rec))");
+  assert.equal(nodes.owSummary.textContent,'Series plot');
+  assert.match(nodes.owFacts.innerHTML,/8\.2/);assert.match(nodes.owTrailer.innerHTML,/youtube\.com\/watch\?v=abcdabcd123/);
+  assert.doesNotMatch(nodes.dialogBody.innerHTML,/bad\.example/);
+});
+test('public routes cannot set a provider, publish a title or auto-launch a website',()=>{
+  const {run,nodes,requests}=fixture();
+  run("window.location={hash:'#watchlist',pathname:'/openwave-tv/',search:''};window.history={replaceState(){}};hub.start()");
+  assert.equal(run('libraryTab'),'watchlist');assert.match(nodes.page.innerHTML,/Save your first title/);
+  assert.equal(requests.length,0);
+  run("go('watch');watch(selected,false)");assert.equal(run("scope"),"watch");
+  for(const file of ['picks.js','discover.js','discover.css'])assert.ok(read('sw.js').includes(file));
+});
+
+test('search ranks an exact title first, even when another film shares the first word',async()=>{
+  const {run,nodes}=fixture();
+  run("go('movies');fetch=async()=>Response.json({metas:[{type:'movie',id:'tt1111112',name:'Example'},{type:'movie',id:'tt1111111',name:'Example II'}]})");
+  await run("hub.runSearch('example II')");
+  assert.match(nodes.owGrid.innerHTML,/Details for Example II".*Details for Example"/);
 });

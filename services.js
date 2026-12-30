@@ -5,7 +5,7 @@
 const services = (() => {
   const vip = 'flixtor.vip';
   const isShelf = view => view === 'movies' || view === 'series';
-  const isOpen = () => isShelf(scope) || (scope === 'library' && libraryTab === 'services');
+  const isOpen = () => isShelf(scope) || scope === 'home' || (scope === 'library' && ['services','watchlist'].includes(libraryTab));
   const displayName = host => host === vip ? 'Flixtor VIP' : host;
   let limit = 24;
 
@@ -26,6 +26,15 @@ const services = (() => {
     if (config.kids || !Array.isArray(profile.services)) return [];
     return unique(profile.services.map(domain).filter(Boolean));
   }
+  function launch(host,style='btn primary') {
+    const name = esc(displayName(host));
+    const target = host===vip && !profile.vipNewTab ? '_self' : '_blank';
+    return '<a class="'+style+'" href="https://' + esc(host) + '/" data-service="' + esc(host) +
+      '" target="'+target+'" rel="noopener noreferrer" referrerpolicy="no-referrer">Open ' + name + icon('external') + '</a>';
+  }
+  function vipLink(){
+    return saved().includes(vip)?launch(vip):'';
+  }
   function card(host) {
     const name = esc(displayName(host));
     const mark = host === vip ? 'F' : esc(host[0].toUpperCase());
@@ -33,21 +42,33 @@ const services = (() => {
       '<span class="serviceMark" aria-hidden="true">' + mark + '</span><div class="grow">' +
       '<h3>' + name + '</h3><small>' + (host === vip ? vip : 'Website shortcut') + '</small></div>' +
       '<button class="icon" data-do="removeService" data-id="' + esc(host) + '" aria-label="Remove ' + name + ' shortcut" title="Remove shortcut">' + icon('trash') + '</button></div>' +
-      '<a class="btn primary" href="https://' + esc(host) + '/" data-service="' + esc(host) +
-      '" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Open ' + name + icon('external') + '</a></article>';
+      launch(host)+'</article>';
   }
   function panel() {
     if (config.kids) return '';
     const hosts = saved();
+    if (scope==='home'||isShelf(scope)){
+      if(!hosts.length && scope==='home')return '';
+      return '<div class="owServices">'+
+        (hosts.length?hosts.map(host=>launch(host,'btn owServiceLink')).join('')+
+          '<button class="textBtn" data-hub="services">Manage services'+icon('right')+'</button>':
+          btn('addService','Add service','','btn','plus')+'<span class="note">Save a private shortcut to your streaming service.</span>')+'</div>';
+    }
     return '<section class="serviceShelf" aria-label="My streaming services">' +
       '<div class="bar"><h2>My streaming services</h2>' +
       (hosts.length ? btn('addService','Add service','','btn','plus') : '') + '</div>' +
       (hosts.length ? '<div class="serviceCards">' + hosts.map(card).join('') + '</div>' +
-        '<p class="note">Opens in a new tab. Sign in on the service’s website if asked.</p>' :
+        (hosts.includes(vip)?tick('vipNewTab','Open Flixtor VIP in a new tab',!!profile.vipNewTab):'')+
+        '<p class="note">Sign in on the service’s website if asked. Anyone sharing this browser profile may be able to use its sign-in.</p>' :
         '<div class="serviceEmpty panel"><span class="serviceMark">' + icon('external') + '</span>' +
         '<div class="grow"><strong>Add a subscription shortcut</strong><p class="note">Keep a link to a streaming website in this profile on this browser.</p></div>' +
         btn('addService','Add service','','btn primary','plus') + '</div>') + '</section>';
   }
+  document.addEventListener('change',event=>{
+    if(event.target.id==='vipNewTab'&&scope==='library'&&libraryTab==='services'&&saved().includes(vip)){
+      profile.vipNewTab=event.target.checked;save();refreshPanel();$('vipNewTab')?.focus();
+    }
+  });
   function refreshPanel() {
     const parent = $('servicePanel');
     if (parent && isOpen()) parent.innerHTML = panel();
@@ -90,8 +111,8 @@ const services = (() => {
   // Never navigate via a fragment. A single fixed setup link opens a confirmation.
   function setup() {
     if (window.location?.hash !== '#add-flixtor-vip') return;
-    history.replaceState(null, '', location.pathname + location.search);
-    if (config.kids) return toast('Exit Kids mode to add a streaming service.');
+    try{history.replaceState(null, '', location.pathname + location.search)}catch{/* Only an explicit add can save a shortcut. */}
+    if (config.kids){go('watch');return toast('Exit Kids mode to add a streaming service.')}
     go('movies');add(true);
   }
   function offerHomepage(value) {
@@ -101,7 +122,7 @@ const services = (() => {
   function canOpen(host, href) {
     return !config.kids && isOpen() && saved().includes(host) && href === 'https://' + host + '/';
   }
-  // A normal link keeps the new tab in the provider's origin. Do not probe,
+  // A normal link keeps sign-in in the provider's origin. Do not probe,
   // fetch, preconnect or transfer tokens. Stop competing audio on launch.
   function onLaunch(event) {
     const link = event.target.closest('a[data-service]');
@@ -112,7 +133,6 @@ const services = (() => {
     }
   }
   document.addEventListener('click',onLaunch);
-  window.addEventListener('hashchange',setup);
 
   function channelMatches(c,view) {
     if (!isShelf(view) || !c || c.private || config.kids) return false;
@@ -131,16 +151,15 @@ const services = (() => {
   }
   function draw() {
     if (config.kids || !isShelf(scope)) return;
-    const movies = scope === 'movies', liveTitle = movies ? 'Live movie channels' : 'Live series channels';
-    $('page').innerHTML = pageHeader('OpenWave TV',movies ? 'Movies' : 'TV Series',
-      'Open a streaming service or watch a live channel here.') +
-      '<div id="servicePanel">' + panel() + '</div>' +
+    const liveTitle = scope==='movies' ? 'Live movie channels' : 'Live series channels';
+    $('page').innerHTML = hub.browse() +
       '<section class="shelfListings"><div class="bar"><h2>' + liveTitle + '</h2><span class="counter" id="shelfCount"></span>' +
       '<label class="search">' + icon('search') + '<input id="shelfSearch" type="search" placeholder="Search live channels" aria-label="Search live channels" autocomplete="off"></label></div>' +
       '<div id="shelfRows" class="libraryRows"></div><div id="shelfMore" hidden>' + btn('moreShelf','Show more') + '</div></section>';
+    hub.setupBrowse();
     $('shelfSearch').oninput = () => drawRows(true);
     drawRows(true);
   }
   function more() {limit += 24; drawRows()}
-  return {setup,isShelf,draw,drawRows,more,panel,add,remove,offerHomepage,domain,canOpen,channelMatches};
+  return {setup,vipLink,isShelf,draw,drawRows,more,panel,add,remove,offerHomepage,domain,canOpen,channelMatches};
 })();

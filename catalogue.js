@@ -110,6 +110,8 @@ function assemble(){
   programmeCards();drawAdminRows();
   if(scope==='library')drawLibrary();
   if(services.isShelf(scope))services.drawRows();
+  if(scope==='home')hub.liveRow();
+  if(scope==='guide')drawGuide();
 }
 async function bundledDirectory(){
   const res=await fetch('./playlists/catalogue.json.gz',{signal:AbortSignal.timeout(12000)});

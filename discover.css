@@ -1,0 +1,174 @@
+/* Discovery uses the same spacing, surfaces and colour preferences as Live TV. */
+.owHome,.owBrowse,.owSection,.owGrid,.owRail{min-width:0}
+.owHero{
+  isolation:isolate;position:relative;display:flex;align-items:center;
+  min-height:clamp(352px,31.8vw,505px);padding:clamp(32px,4vw,72px);
+  background:#102237 url(images/shows.webp) center right/cover;
+  color:#fff;overflow:hidden;border-radius:calc(var(--rad) + 3px);
+}
+.owBackdrop,.owHero:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.owBackdrop{object-fit:cover;object-position:62% 41%}
+.owHero:before{content:"";z-index:-1;background:linear-gradient(90deg,#040a14f7,#07101ed9 26%,#06101d66 56%,#05101a05 90%),linear-gradient(0deg,#030913aa,transparent 52%);box-shadow:inset 0 0 0 1px #ffffff17;border-radius:inherit}
+.owIntro{width:min(580px,58%);text-wrap:pretty}
+.owKicker{color:#66f2da;text-transform:uppercase;font-size:.74rem;font-weight:750;letter-spacing:.17em;display:flex;align-items:center;gap:9px}
+.owKicker i{display:block;width:23px;height:2px;background:currentColor}
+.owHero h1{font-size:clamp(2.9rem,5.1vw,5.4rem);letter-spacing:-.055em;line-height:1.06;margin:15px 0}
+.owMeta{display:flex;align-items:center;gap:14px;font-size:.89rem;line-height:1.4;font-weight:550;flex-wrap:wrap}
+.owIntro p{font-size:clamp(.98rem,1.15vw,1.15rem);line-height:1.57;color:#e6ebf3;margin:16px 0 25px;max-width:53ch;text-shadow:0 1px 8px #0006}
+.owScore{white-space:nowrap;color:var(--text);display:inline-flex;align-items:center;font-weight:700;font-size:.88rem;gap:5px;font-variant-numeric:tabular-nums}
+.owScore .ic{color:#ffc751;fill:currentColor;width:15px;height:15px}
+.owHero .owScore,.owPoster .owScore{color:#fff}
+.owIntro .group{gap:12px}
+.owHero .btn{color:white;min-height:46px;border:1px solid #ffffff40;background:#152334b8;padding-inline:20px;backdrop-filter:blur(10px)}
+.owHero .btn:hover,.owSlides .icon:hover{color:#64fbe0;border-color:#65ffdb}
+.owHero .btn.primary{background:#4de0c7;color:#061522;border-color:transparent}
+.owHero .btn .ic{width:18px}
+.owSave[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.owHero .owSave[aria-pressed=true]{border-color:#4de0c7;color:#64fbe0}
+.owSlides{position:absolute;bottom:24px;right:28px;display:flex;align-items:center;gap:1px}
+.owSlides .icon{height:39px;width:39px;border-radius:50%;border:1px solid #ffffff52;background:#0c17297d;color:white;backdrop-filter:blur(10px);margin-inline:6px}
+.owStep{width:19px;height:39px}
+.owStep:before{content:"";width:7px;height:7px;border-radius:12px;background:#ffffff85;box-shadow:0 1px 5px #0004}
+.owStep.current{width:32px}.owStep.current:before{width:26px;background:#55e8ce}
+.owSection{margin-top:clamp(24px,2.15vw,36px)}
+.owSection .bar{gap:10px;margin-bottom:13px}.owSection .bar h2,.owFilter h2{font-size:clamp(1.2rem,1.55vw,1.5rem);letter-spacing:-.035em}
+.owSection .bar .textBtn,.owServices .textBtn{gap:4px;font-size:.88rem}
+.owSection .textBtn .ic,.owServices .textBtn .ic{width:16px;height:16px}
+.owSection .bar .owSlide{border:1px solid var(--edge);width:33px;height:33px;border-radius:50%}
+.owSlide .ic{width:18px}
+.owRail,.owGrid{--n:6;--gap:clamp(12px,1.25vw,22px);gap:var(--gap)}
+.owRail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--n) - 1)*var(--gap))/var(--n));overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-inline:contain}
+.owRail::-webkit-scrollbar{display:none}
+.owRail>*{scroll-snap-align:start}
+.owRail :focus-visible,.owRail .owChannel:focus-visible{outline-offset:-3px}
+.owGrid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));row-gap:24px;margin:20px 0 24px}
+.owLive .owRail{--n:5;--gap:12px}
+.owLive .bar .textBtn:first-of-type{margin-right:12px;color:var(--dim);gap:6px}
+.owChannel{padding:13px 14px;min-width:0;justify-content:start;gap:11px;text-align:left;background:var(--surf);border:1px solid var(--edge);border-radius:14px}
+.owChannel:hover{background:var(--active);border-color:var(--accent)}
+.owChannel .logo{width:40px;height:40px;font-size:.9rem}.owChannel .rowText{flex:1}
+.owChannel .rowText strong{font-size:.95rem}.owChannel .rowText span{font-size:.79rem}
+.owChannel .ic{color:var(--accent);width:16px}
+.owTile{position:relative;min-width:0}
+.owTitle{display:block;min-width:0;width:100%;border-radius:13px;text-align:left}
+.owPoster{position:relative;display:grid;place-items:center;aspect-ratio:2/3;border-radius:13px;background:linear-gradient(145deg,#264966,#122c37 58%,#0d1c2c);color:#eaf8ff;overflow:hidden;isolation:isolate}
+.owTile:nth-child(3n+1) .owPoster{background:linear-gradient(145deg,#5d3847,#292438 65%,#0d1c2c)}
+.owTile:nth-child(3n) .owPoster{background:linear-gradient(145deg,#184d49,#103540 75%,#0d1c2c)}
+.owPoster>span:first-child{position:absolute;inset:12% 9%;display:grid;align-content:center;white-space:normal;font-size:clamp(1.2rem,1.6vw,1.65rem);font-weight:750;letter-spacing:-.04em;overflow-wrap:anywhere;text-wrap:balance;text-align:center}
+.owPoster:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ffffff1c;border-radius:inherit;pointer-events:none}
+.owPoster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .24s}
+.owTitle:hover img{transform:scale(1.035)}
+.owTitle b,.owTitle small{display:block;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
+.owTitle b{font-size:1rem;margin:10px 0 2px;letter-spacing:-.017em}
+.owTitle small{font-weight:450;font-size:.84rem}
+.owMark,.owPoster .owScore{position:absolute;color:white;background:#040b16ce;backdrop-filter:blur(8px);border:1px solid #ffffff29}
+.owMark{top:9px;right:9px;border-radius:50%;width:36px;height:36px}
+.owMark:hover,.owMark[aria-pressed=true]{color:#071824;background:#4de0c7}
+.owPoster .owScore{bottom:9px;left:9px;padding:4px 7px;border-radius:7px;font-size:.8rem}
+.owPoster .owScore .ic{width:13px;height:13px}
+.owCredit{margin-top:30px;color:var(--dim);font-size:.82rem}
+.owBrowseHead{margin:10px 0 20px;flex-wrap:wrap}
+.owBrowseBar,.owFilter,#owQuery,.owSwitch,.owCopy,.owServices,#owExtra{display:flex;align-items:center;gap:12px}
+.owBrowseBar{gap:24px;justify-content:space-between;flex-wrap:wrap}
+.owSwitch{background:var(--surf);border-radius:12px;padding:4px;border:1px solid var(--edge);gap:4px}
+.owSwitch button{min-height:40px;border-radius:8px;padding:0 23px;color:var(--dim)}
+.owSwitch button.active{color:var(--accent);background:var(--tint)}
+#owQuery{flex:1 1 310px;max-width:580px;gap:9px}
+#owQuery .btn,.owCopy .btn{min-height:44px}
+.owFilter{margin-top:26px}
+.owFilter h2{min-width:0;overflow-wrap:anywhere}
+.owFilter select{width:174px;max-width:44%;padding-right:32px;font-size:.91rem}
+.owFilter .textBtn{letter-spacing:0}
+#owExtra{justify-content:center;flex-wrap:wrap}
+.owNone{grid-column:1/-1}
+.owEmpty{display:grid;justify-items:center;text-align:center;gap:14px;padding:50px 18px;margin:20px 0}
+.owEmpty>.ic{width:30px;height:30px;color:var(--accent)}
+.owServices{margin:14px 0 18px;gap:10px;flex-wrap:wrap}
+.owServices .btn{min-height:44px}
+.owServiceLink{color:var(--accent);background:var(--tint);border-color:transparent;white-space:normal;overflow-wrap:anywhere}
+.owServiceLink .ic{width:16px}
+.owServices .textBtn{margin-left:auto}
+.owBrowse+.shelfListings{margin-top:28px;scroll-margin-top:30px}
+#shelfSearch{scroll-margin-block:110px}
+#servicePanel .tick{margin:12px 0}
+#dialogTitle{overflow-wrap:anywhere}
+.owDetail{display:flex;align-items:flex-start;gap:17px}
+.owDetail img{width:31%;height:auto;aspect-ratio:2/3;border-radius:11px;object-fit:cover}
+.owDetail p{color:var(--dim);line-height:1.55;margin-top:12px;overflow-wrap:anywhere}
+.owDetail .owMeta{gap:8px;font-size:.9rem}
+.owActions .btn{flex:1;min-height:44px}
+.owLookup{border-top:1px solid var(--edge);padding-top:17px;display:grid;gap:10px}
+.owLookup>.btn{min-height:44px}
+.owCopy{gap:8px}
+.owCopy input[readonly]{flex:1;min-width:0;color:var(--dim)}
+#owCopyResult:empty{display:none}
+
+@media(min-width:1500px){.owRail,.owGrid{--n:7}.owLive .owRail{--n:6}}
+@media(max-width:1190px){.owRail,.owGrid{--n:5}.owLive .owRail{--n:4}}
+@media(max-width:960px){
+  .owRail,.owGrid{--n:4}.owLive .owRail{--n:3.2}
+  .owHero{min-height:365px;padding:30px 30px 66px}.owIntro{width:min(79%,510px)}
+  .owSlides{bottom:12px;right:16px}.owSection .bar .owSlide{display:none}
+  .owIntro p{margin:12px 0 17px}
+  .owHero h1{margin:12px 0;font-size:clamp(2.15rem,5.8vw,3.1rem)}
+  .owHero .btn{padding-inline:14px}
+}
+@media(max-width:780px){
+  .owRail{--n:3.35}.owGrid{--n:3}.owLive .owRail{--n:2.45}
+  .owBrowseBar{gap:14px}.owBrowseHead{gap:9px}
+  .owBrowseHead h1{flex-basis:100%}.owBrowseHead .spacer{display:none}
+  #owQuery{max-width:none}
+}
+@media(max-width:620px){
+  .owHero{min-height:395px;align-items:flex-end;padding:122px 17px 54px;border-radius:17px}
+  .owIntro{width:100%}
+  .owBackdrop{object-position:63% 28%;height:78%}
+  .owHero:before{background:linear-gradient(to top,#060e19 24%,#060e19ed 32%,#060e1994 57%,#060e1912 92%)}
+  .owKicker{font-size:.67rem;letter-spacing:.14em;gap:7px}
+  .owHero h1{font-size:clamp(1.85rem,8.1vw,2.85rem);margin:10px 0;line-height:1.06}
+  .owMeta{gap:9px;font-size:.78rem}.owMeta .owScore{font-size:.79rem}
+  .owIntro p{font-size:.89rem;line-height:1.45;margin:9px 0 16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .owIntro .group{flex-wrap:nowrap;gap:7px}
+  .owHero .btn{flex:1;min-height:44px;padding-inline:6px;font-size:.83rem;gap:5px}
+  .owHero .btn .ic{width:16px}
+  .owSlides{right:0;left:0;justify-content:center;bottom:7px}
+  .owSlides .icon{width:40px;height:40px;border:0;background:none;color:white;backdrop-filter:none}
+  .owStep{width:23px}
+  .owRail,.owGrid{--gap:12px}.owRail{--n:2.52}.owLive .owRail{--n:1.69}
+  .owGrid{row-gap:18px}
+  .owChannel{gap:9px;padding:10px;border-radius:12px}
+  .owChannel .ic{display:none}.owChannel .rowText strong{font-size:.87rem}
+  .owTitle b{font-size:.92rem;margin:7px 0 1px}.owTitle small{font-size:.78rem}
+  .owSection .bar{margin-bottom:9px;gap:6px}.owSection{margin-top:20px}
+  .owSection .bar .textBtn,.owServices .textBtn{font-size:.82rem}
+  .owLive .bar .textBtn:first-of-type{margin-right:6px}
+  .owPoster{border-radius:11px}.owMark{width:36px;height:36px;right:6px;top:6px}
+  .owPoster .owScore{left:6px;bottom:6px;font-size:.76rem}
+  .owServices{gap:7px;margin:10px 0 16px}
+  .owServices .note{font-size:.8rem;flex:1;min-width:135px}
+  .owServices .btn{font-size:.82rem;padding-inline:10px}
+  .owBrowseHead h1{margin-bottom:7px}.owBrowseHead .btn,.owSwitch button{flex:1}
+  .owSwitch{width:100%}.owBrowseBar{gap:12px}.owFilter{margin-top:18px}
+  .owGrid{margin-top:14px}
+  .owFilter select{min-width:120px;padding-left:10px}
+  .owDetail{gap:13px}.owDetail p{font-size:.92rem}.owActions{gap:7px}.owActions .btn{font-size:.81rem;padding-inline:10px}
+  .top nav button[data-go=movies]{flex:1.45}
+}
+@media(max-width:470px){.owGrid{--n:2}.owLive .owRail{--n:1.58}}
+@media(max-width:385px){
+  .owHero{padding-inline:12px}.owHero .btn{font-size:.78rem}.owHero .btn:not(.owSave) .ic{display:none}
+  .owRail{--n:2.2}.owLive .owRail{--n:1.33}
+  .owServices .textBtn .ic{display:none}.owServices .btn{font-size:.78rem}
+  .owLive .bar .textBtn:first-of-type .ic{display:none}
+  .owDetail img{display:none}
+  .owBrowseHead .btn{padding-inline:7px}
+  .owCopy .ic{display:none}
+}
+@media(prefers-reduced-motion:reduce){.owTitle:hover img{transform:none}}
+
+
+#owTrailer{display:contents}
+#owTrailer:empty{display:none}
+.owDetail>div{min-width:0}
+.owGrid .owTitle b{display:-webkit-box;white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media(max-width:375px){.directoryTop .bar{gap:1px}.directoryTop .bar .icon{width:32px}.directoryTop .bar .smallAdd{padding:0 6px}}

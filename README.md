@@ -1,13 +1,16 @@
 # OpenWave TV
 
-[Open the player](https://cyptonymouse-dot.github.io/openwave-tv/)
+[Open Home](https://cyptonymouse-dot.github.io/openwave-tv/) · [Live TV](https://cyptonymouse-dot.github.io/openwave-tv/#live) · [Movies & Series](https://cyptonymouse-dot.github.io/openwave-tv/#movies) · [My Library](https://cyptonymouse-dot.github.io/openwave-tv/#library)
 
 Browse public streams by country, language and genre. Availability depends on the provider, location and device. Use streams you have permission to watch.
 
 ## Watching and saving
 
-- **Watch** includes video quality, picture-in-picture, casting where supported, alternate links and VLC playlists. The Android VLC shortcut requires VLC. OpenWave does not bypass provider restrictions.
-- **Movies** and **TV Series** show public live channels and local website shortcuts. Under **My Library → Services**, choose **Add service** to save an HTTPS home domain. For Flixtor VIP, select its preset and choose **Add shortcut**. The **Open** link launches the provider's website in a new tab. Sign in only at the provider. OpenWave never handles the service's password or subscription. The provider controls access, its catalogue and playback.
+- **Home** includes a featured selection, direct links to channels, a watchlist when available, trending movies and popular series. Select **TV guide** on Home or use the guide icon in the Live TV directory.
+- **Live TV** includes video quality, picture-in-picture, casting where supported, alternate links and VLC playlists. The Android VLC shortcut requires VLC. OpenWave does not bypass provider restrictions.
+- **Movies & Series** lets you search by title or browse by genre. Select a poster for its synopsis, IMDb rating and YouTube trailer link when available. **Live channels** jumps to the separate movie or series channel directory.
+- **Watchlist** is local to the selected browser profile. Use the plus on any title to save it, then open **My Library → Watchlist**. Saving a title does not add a favourite or indicate playback availability.
+- **My Library → Services** saves shortcuts to HTTPS home domains. Select **Add service**, choose **Flixtor VIP**, then **Add shortcut**. From a title, select **Copy title**, open your service and paste into its search. Flixtor opens in the current browser tab by default. Enable **Open Flixtor VIP in a new tab** in Services to change this. An installed app may open an external browser. Other shortcuts open in new tabs. The service handles sign-in, availability and playback. OpenWave never collects provider passwords, keys or session cookies.
 - Shortcuts belong to one local profile and are excluded from sync, exports, Global Favourites and Kids mode. Anyone sharing the same browser profile may be able to open an existing provider session. Removing a shortcut does not sign out of that site. Use separate browser profiles on shared devices.
 - **My Favourites** saves a star locally after playback verification. A fresh check requires four seconds of advancing video. A failed check never silently removes existing stars. Check results apply to one browser for 24 hours.
 - **My Library** contains profiles, history, playlists and imported streams. Local profiles organise one browser. Anyone using that browser can switch local profiles. Kids mode uses programme category labels and a device PIN.
@@ -15,6 +18,12 @@ Browse public streams by country, language and genre. Availability depends on th
 - **Global Favourites** is public. Suggest a directory channel from **More playback options** when signed in. A suggestion never publishes a channel. Admins can run checks, review submissions and confirm the exact public link before sharing. Daily checks run while an admin has the app open and visible.
 - **TV guide** accepts a local XMLTV file with full feed IDs matching the directory. Programme data lasts for the tab. Reminders appear while the player is open. The optional example schedule is illustrative.
 - **Settings** offers TV navigation, Kids mode, installation and the classic player. The first profile reads the original browser library. The classic player continues to use its original local storage separately.
+
+## Discovery data
+
+OpenWave uses the public [Cinemeta catalogue](https://v3-cinemeta.strem.io/manifest.json) for trending lists, submitted title searches and movie or series details. Artwork loads from MetaHub using public IMDb IDs. Third-party requests omit the OpenWave referrer. Subscribe and sign in directly with your provider. OpenWave does not check a subscription catalogue, send the search text to a streaming service, or embed a paid player. The title watchlist and service links stay out of account sync, channel health checks, suggestions and exports.
+
+If the catalogue is unavailable the app falls back to 24 editorial picks with a rating snapshot from 30 December 2026. Posters need network access. Kids mode hides Home, Movies & Series, Watchlist and Services and starts at Live TV.
 
 ## Maintenance
 
