@@ -19,6 +19,12 @@ Browse public streams by country, language and genre. Availability depends on th
 - **TV guide** accepts a local XMLTV file with full feed IDs matching the directory. Programme data lasts for the tab. Reminders appear while the player is open. The optional example schedule is illustrative.
 - **Settings** offers TV navigation, Kids mode, installation and the classic player. The first profile reads the original browser library. The classic player continues to use its original local storage separately.
 
+## On a phone
+
+- Rotate a wide phone sideways for a video and a scrolling channel list side by side. Tap the down arrow in Live TV to hide the navigation bar, then the menu button to bring it back.
+- Swipe across the featured image on Home to change titles. Open Details for the full description. Swipe sideways within a row to browse more titles or channels.
+- Use **Settings → Install app** for home screen instructions. Installed display modes vary by browser. Live streams require an internet connection.
+
 ## Discovery data
 
 OpenWave uses the public [Cinemeta catalogue](https://v3-cinemeta.strem.io/manifest.json) for trending lists, submitted title searches and movie or series details. Artwork loads from MetaHub using public IMDb IDs. Third-party requests omit the OpenWave referrer. Subscribe and sign in directly with your provider. OpenWave does not check a subscription catalogue, send the search text to a streaming service, or embed a paid player. The title watchlist and service links stay out of account sync, channel health checks, suggestions and exports.

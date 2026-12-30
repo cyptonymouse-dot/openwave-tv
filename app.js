@@ -120,14 +120,15 @@ function list(reset=true){
   $('filterInfo').hidden=!chips.length;$('filterButton').classList.toggle('on',!!chips.length);
   $('filterInfo').innerHTML=esc(chips.join(' · '))+' '+btn('clearFilters','Clear','','textBtn');
   $('count').textContent=fmt(results.length);
-  const box=$('rows'),scroll=reset?0:box.scrollTop;
+  const box=$('rows'),panel=$('directory');
+  const scroll=reset?0:box.scrollTop,outerScroll=reset?0:panel.scrollTop;
   const active=box.contains(document.activeElement)?document.activeElement:null;
   const focusId=active?.dataset.id, focusAction=active?.dataset.do;
   const keep=reset?60:Math.max(60,shown);
   box.replaceChildren();shown=0;moreRows(keep);
   if(tab==='global'&&globalError)box.insertAdjacentHTML('afterbegin','<p class="note">'+esc(globalError)+' '+btn('refreshGlobal','Retry','','textBtn')+'</p>');
   if(!results.length&&!(tab==='global'&&globalError))box.innerHTML=noResults(tab==='stars'&&!base.length?'Star a channel to save it here.':filter.working?'No recent passes here. Play a channel or run an admin check.':'No matching channels.')+btn('resetSearch','Show all channels','','textBtn');
-  box.scrollTop=scroll;
+  box.scrollTop=scroll;panel.scrollTop=outerScroll;
   if(focusId&&!reset){
     const next=Array.from(box.querySelectorAll('button')).find(b=>b.dataset.id===focusId&&b.dataset.do===focusAction);
     next?.focus({preventScroll:true});
@@ -138,7 +139,13 @@ function moreRows(n=60){
   if(end>shown)$('rows').insertAdjacentHTML('beforeend',results.slice(shown,end).map(row).join(''));
   shown=end;
 }
-$('rows').onscroll=()=>{const b=$('rows');if(b.scrollTop+b.clientHeight>=b.scrollHeight-250)moreRows()};
+// On short landscape screens the panel scrolls with its filters. Elsewhere
+// only the inner row list scrolls. Load the next batch from the active scroller.
+function loadMoreOnScroll(event){
+  const box=event.currentTarget;
+  if(box.clientHeight>0&&box.scrollHeight>box.clientHeight&&box.scrollTop+box.clientHeight>=box.scrollHeight-250)moreRows();
+}
+$('rows').onscroll=$('directory').onscroll=loadMoreOnScroll;
 $('search').oninput=()=>list();
 function resetFilters(){genre='All';filter={cc:'',lang:'',working:false};$('search').value='';tabs();list()}
 function filters(){
@@ -225,7 +232,10 @@ async function watch(c,play=true){
   $('player').className='player art '+art(c);feedback('');updateTitle();
   if(scope!=='watch'&&play)go('watch');
   list(false);
-  if(play&&innerWidth<970)$('player').scrollIntoView({block:'start',behavior:'smooth'});
+  if(play&&innerWidth<970){
+    const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    $('player').scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
+  }
   const r=health[c.key]||previousLinks.get(c.key);
   if(ordered.length>1&&r?.ok&&r.signature&&Date.now()-r.at<30*DAY){
     const hashes=await Promise.all(ordered.map(urlFingerprint));
@@ -255,7 +265,7 @@ function showTransport(){
   $('player').classList.remove('idle');clearTimeout(hideTimer);
   hideTimer=setTimeout(()=>{if(!video.paused)$('player').classList.add('idle')},3000);
 }
-$('player').addEventListener('pointermove',showTransport);
+$('player').addEventListener('pointermove',e=>{if(e.pointerType!=='touch')showTransport()});
 video.onclick=()=>{if($('player').classList.contains('idle'))showTransport();else togglePlay()};
 video.onpause=video.onplay=()=>{setPlayButton();showTransport()};
 video.onresize=updateTitle;
@@ -579,12 +589,26 @@ function settings(){
   $('saving').onchange=e=>{config.quality=e.target.checked?'saver':'auto';save();player.quality(config.quality)};
   $('auto').onchange=e=>{config.auto=e.target.checked;player.auto=config.auto;save()};
 }
+// Folding the Live TV menu is a temporary choice for this view.
+function setNavigationExpanded(expanded){
+  const control=$('navToggle');
+  if(!control)return;
+  control.hidden=scope!=='watch';
+  document.body.classList.toggle('liveView',!control.hidden);
+  document.body.classList.toggle('navFolded',!expanded&&!control.hidden);
+  control.setAttribute('aria-expanded',String(expanded));
+  control.title=expanded?'Hide navigation':'Show navigation';
+  control.setAttribute('aria-label',control.title);
+  control.innerHTML=icon(expanded?'right':'menu');
+}
+$('navToggle')?.addEventListener('click',()=>setNavigationExpanded($('navToggle').getAttribute('aria-expanded')!=='true'));
 function go(view){
   if(config.kids&&view==='home')view='watch';
   if(config.kids&&services.isShelf(view))return parental();
   if(view==='admin'&&!authorised())return config.kids?parental():account();
   hub.leave();
   closeModal();scope=view;$('watch').hidden=view!=='watch';$('page').hidden=view==='watch';
+  setNavigationExpanded(true);
   const navView=view==='series'?'movies':view==='guide'&&!config.kids?'watch':view;
   for(const b of document.querySelectorAll('nav button')){
     if(b.dataset.go===navView)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
@@ -609,6 +633,7 @@ document.addEventListener('fullscreenchange',()=>{
   if(tvMode&&!document.fullscreenElement){tvMode=false;document.body.classList.remove('tvMode');$('tvBar').hidden=true}
 });
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('navFolded')){setNavigationExpanded(true);return}
   if(e.key==='Escape'&&!$('dialog').open&&tvMode){tv();return}
   if(!tvMode||!e.key.startsWith('Arrow')||e.target.matches('input,select,textarea'))return;
   const scopeEl=$('dialog').open?$('dialog'):document;

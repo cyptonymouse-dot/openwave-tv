@@ -23,12 +23,16 @@
 })();
 </script>
 <meta name="application-name" content="OpenWave TV">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OpenWave TV">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>OpenWave TV · Live TV, Movies &amp; Series</title>
 <link rel="icon" href="./icon.svg">
+<link rel="apple-touch-icon" href="./images/openwave-180.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="discover.css">
+<link rel="stylesheet" href="mobile.css">
 <script src="icons.js" defer></script>
 <script src="media.js" defer></script>
 <script src="cloud-config.js" defer></script>
@@ -46,7 +50,7 @@
   <div class="top wrap">
     <button class="brand" data-go="home" aria-label="OpenWave TV home"><img src="icon.svg" width="46" height="46" alt=""><b>Open<span>Wave</span> TV</b></button>
     <button class="accountTag" id="account" data-do="account">Sign in</button>
-    <nav aria-label="Main navigation">
+    <nav id="mainNav" aria-label="Main navigation">
       <button data-go="home" hidden><i data-i="home"></i>Home</button>
       <button data-go="watch" aria-current="page"><i data-i="screen"></i>Live TV</button>
       <button data-go="movies" hidden><i data-i="film"></i>Movies &amp; Series</button>
@@ -54,6 +58,7 @@
       <button data-go="library"><i data-i="library"></i>My Library</button>
       <button data-go="admin" hidden><i data-i="dashboard"></i>Admin</button>
     </nav>
+    <button id="navToggle" class="icon" aria-controls="mainNav" aria-expanded="true" aria-label="Hide navigation" title="Hide navigation" hidden><i data-i="right"></i></button>
     <div class="tools">
       <button class="icon" data-do="tv" title="TV mode" aria-label="TV mode"><i data-i="tv"></i></button>
       <button class="icon" data-do="settings" title="Settings" aria-label="Settings"><i data-i="settings"></i></button>
@@ -97,7 +102,7 @@
       <div id="playMessage" role="status" hidden></div>
     </div>
   </section>
-  <aside class="directory panel" aria-label="Channel directory">
+  <aside id="directory" class="directory panel" aria-label="Channel directory">
     <div class="directoryTop">
       <div class="bar"><h2>Channels</h2><span class="counter" id="count">…</span><span class="spacer"></span>
         <button class="icon" data-go="guide" aria-label="TV guide" title="TV guide"><i data-i="guide"></i></button>

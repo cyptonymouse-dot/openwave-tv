@@ -132,7 +132,7 @@ body.tvMode .watchGrid{row-gap:0;grid-template-columns:1.7fr minmax(410px,1fr)}
 body.tvMode :focus-visible{outline:3px solid var(--accent);outline-offset:-3px;background-color:var(--active)}
 @media(min-width:1600px){.rowBtn{min-height:78px}}
 @media(max-width:1140px){.wrap{width:calc(100% - 40px)}.watchGrid{grid-template-columns:minmax(0,1.65fr) minmax(356px,1fr)}nav{margin-left:8px;gap:17px}nav button{font-size:.89rem}.top{gap:10px}.tools{gap:2px}.directoryTop{padding:15px 13px 0}.actionRow button{padding:0 9px;font-size:.83rem}.stats{grid-template-columns:repeat(4,1fr)}.rowBtn{gap:9px;min-height:67px}.directory .tabs button{font-size:.825rem}.row .statusKey{gap:4px}.row{padding-inline:7px 3px}.card{gap:8px}.show strong{font-size:.88rem}}
-@media(max-width:960px){
+@media (max-width:960px), (max-width:1100px) and (max-height:540px) and (pointer:coarse){
   :root{--header:65px}.wrap{width:calc(100% - 32px)}.watchGrid,body.tvMode .watchGrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:22px}
   .viewer{grid-area:1/1}.directory{grid-area:2/1}.lineup{grid-area:3/1}.rows{height:clamp(370px,70vh,620px);flex:none}
   .directoryTop{padding-inline:17px}.rowBtn{min-height:70px}.directory .tabs button{font-size:.92rem}.directory .tabs{gap:26px;justify-content:flex-start}

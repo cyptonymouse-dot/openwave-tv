@@ -111,6 +111,7 @@ const hub = (() => {
       '<div id="homeLive" class="owRail"></div></section>'+
       '<div id="owHomeSaved"></div><div id="owMovieRow"></div><div id="owSeriesRow"></div>'+
       credit()+'</div>';
+    enableSwipe($('spotlight'));
     liveRow();drawSaved();drawTop();
   }
   function drawTop(){
@@ -305,6 +306,30 @@ const hub = (() => {
     drawSaved();
     if(stored)toast(on?'Removed from your watchlist.':'Saved to your watchlist.');
   }
+  function changeFeature(index,focusAction='',id=''){
+    if(scope!=='home'||config.kids)return;
+    feature=(index+features.length)%features.length;
+    const box=$('spotlight');
+    box.innerHTML=featureHtml();
+    if(focusAction)box.querySelector('[data-hub="'+focusAction+'"][data-id="'+id+'"]')?.focus({preventScroll:true});
+  }
+  // Leave vertical page scrolling, zoom, links and the browser's edge gestures alone.
+  function enableSwipe(box){
+    let origin=null;
+    box.addEventListener('touchstart',e=>{
+      const p=e.touches[0];
+      origin=e.touches.length===1&&!e.target.closest('button,a')&&p.clientX>26&&p.clientX<innerWidth-26?
+        {x:p.clientX,y:p.clientY,id:p.identifier}:null;
+    },{passive:true});
+    box.addEventListener('touchcancel',()=>{origin=null},{passive:true});
+    box.addEventListener('touchend',e=>{
+      const from=origin;origin=null;
+      const p=e.changedTouches[0];
+      if(!from||e.touches.length||!p||from.id!==p.identifier)return;
+      const dx=p.clientX-from.x,dy=p.clientY-from.y;
+      if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6)changeFeature(feature+(dx<0?1:-1));
+    },{passive:true});
+  }
   function handle(e){
     if(config.kids)return;
     if(e.target.closest('a[data-trailer]')&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&player.phase!=='idle')stopPlayer();
@@ -324,8 +349,7 @@ const hub = (() => {
         const track=$(id);if(track)track.scrollBy({left:track.clientWidth*.86*(action==='next'?1:-1),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});break;
       }
       case 'pick':case 'prevPick':case 'nextPick':{
-        feature=action==='pick'?Number(id):(feature+(action==='nextPick'?1:-1)+features.length)%features.length;
-        const box=$('spotlight');box.innerHTML=featureHtml();box.querySelector('[data-hub="'+action+'"][data-id="'+id+'"]')?.focus({preventScroll:true});break;
+        changeFeature(action==='pick'?Number(id):feature+(action==='nextPick'?1:-1),action,id);break;
       }
     }
   }

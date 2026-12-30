@@ -330,3 +330,89 @@ test('search ranks an exact title first, even when another film shares the first
   await run("hub.runSearch('example II')");
   assert.match(nodes.owGrid.innerHTML,/Details for Example II".*Details for Example"/);
 });
+
+test('the temporary Live TV menu resets when leaving the player',()=>{
+  const {run,nodes}=fixture({guest:true});
+  run("go('watch');setNavigationExpanded(false)");
+  assert.equal(nodes.navToggle.hidden,false);
+  assert.equal(nodes.navToggle['aria-expanded'],'false');
+  assert.equal(nodes.navToggle['aria-label'],'Show navigation');
+  run("go('home')");
+  assert.equal(nodes.navToggle.hidden,true);
+  run("go('watch')");
+  assert.equal(nodes.navToggle['aria-expanded'],'true');
+  assert.equal(nodes.navToggle['aria-label'],'Hide navigation');
+  assert.match(read('index.html'),/aria-controls="mainNav"/);
+});
+
+test('landscape and portrait scrollers load every batch and preserve position on refresh',()=>{
+  const {run,nodes}=fixture({guest:true});
+  run("go('watch');directory=Array(145).fill(selected);list()");
+  const scroll=(element,top,height=300,total=3500)=>{
+    Object.assign(element,{scrollTop:top,clientHeight:height,scrollHeight:total});
+    element.onscroll({currentTarget:element});
+  };
+  assert.equal(run('shown'),60);
+  scroll(nodes.directory,0,0,0);
+  scroll(nodes.rows,0,3500,3500);
+  scroll(nodes.directory,500);
+  assert.equal(run('shown'),60);
+  scroll(nodes.directory,3000);
+  assert.equal(run('shown'),120);
+  run('list(false)');
+  assert.equal(nodes.directory.scrollTop,3000);
+  assert.equal(run('shown'),120);
+  scroll(nodes.rows,3000);
+  scroll(nodes.rows,3200);
+  assert.equal(run('shown'),145);
+  run('list()');
+  assert.equal(nodes.rows.scrollTop,0);
+  assert.equal(nodes.directory.scrollTop,0);
+  assert.equal(run('shown'),60);
+});
+
+test('the featured title responds to deliberate swipes and ignores scroll, zoom, edges and controls',()=>{
+  const {run,nodes,requests}=fixture({guest:true});
+  const handlers={};
+  run("$('spotlight')").addEventListener=(name,fn,options)=>{
+    assert.equal(options.passive,true);
+    handlers[name]=fn;
+  };
+  run("innerWidth=360;go('home')");
+  const swipe=(x,y,{start=230,button=false,multi=false,cancel=false}={})=>{
+    const point={clientX:start,clientY:150,identifier:7};
+    handlers.touchstart({target:{closest:()=>button?{}:null},touches:multi?[point,point]:[point]});
+    if(cancel)handlers.touchcancel();
+    handlers.touchend({touches:[],changedTouches:[{...point,clientX:x,clientY:y}]});
+  };
+  swipe(70,158);
+  const second=nodes.spotlight.innerHTML;
+  assert.ok(second.includes('<h1>'));
+  swipe(290,160,{start:100});
+  const first=nodes.spotlight.innerHTML;
+  assert.notEqual(first,second);
+  for(const attempt of [[10,145,{button:true}],[40,120,{multi:true}],[280,148,{start:5}],
+                        [35,145,{cancel:true}],[145,320],[196,150]]){
+    swipe(...attempt);
+    assert.equal(nodes.spotlight.innerHTML,first);
+  }
+  swipe(70,158);
+  assert.equal(nodes.spotlight.innerHTML,second);
+  assert.equal(requests.length,0);
+});
+
+test('the installed player has correctly sized icons and a complete static cache',()=>{
+  const html=read('index.html'),worker=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest'));
+  assert.equal(manifest.display,'fullscreen');
+  assert.equal(manifest.orientation,'any');
+  assert.ok(html.includes('href="mobile.css"')&&worker.includes("'mobile.css'"));
+  assert.ok(html.includes('rel="apple-touch-icon" href="./images/openwave-180.png"'));
+  for(const size of [180,192,512]){
+    const path='images/openwave-'+size+'.png';
+    const image=readFileSync(join(__dirname,'..',path));
+    assert.equal(image.readUInt32BE(16),size);
+    assert.equal(image.readUInt32BE(20),size);
+    assert.ok(worker.includes("'"+path+"'"));
+    if(size!==180)assert.ok(manifest.icons.some(icon=>icon.src==='./'+path&&icon.sizes===size+'x'+size));
+  }
+});
