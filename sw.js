@@ -1,7 +1,7 @@
 'use strict';
 // Cache only the static player. Keep recovery, credentials, API responses and media out.
-const CACHE='openwave-shell-v6';
-const FILES=['index.html','app.js','catalogue.js','guide.js','cloud.js','media.js','icons.js','install.js','style.css','manifest.webmanifest','icon.svg','images/dubai.webp','images/shows.webp','playlists/catalogue.json.gz','playlists/source-index.json','playlists/lk.m3u','playlists/in.m3u','playlists/ae.m3u','playlists/us.m3u','playlists/pk.m3u','playlists/au.m3u'];
+const CACHE='openwave-shell-v7';
+const FILES=['index.html','app.js','services.js','catalogue.js','guide.js','cloud.js','media.js','icons.js','install.js','style.css','manifest.webmanifest','icon.svg','images/dubai.webp','images/shows.webp','playlists/catalogue.json.gz','playlists/source-index.json','playlists/lk.m3u','playlists/in.m3u','playlists/ae.m3u','playlists/us.m3u','playlists/pk.m3u','playlists/au.m3u'];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())
 ));

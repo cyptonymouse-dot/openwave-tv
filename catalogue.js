@@ -109,6 +109,7 @@ function assemble(){
   if(!selected&&directory.length)watch(directory.find(kidAllowed),false);
   programmeCards();drawAdminRows();
   if(scope==='library')drawLibrary();
+  if(services.isShelf(scope))services.drawRows();
 }
 async function bundledDirectory(){
   const res=await fetch('./playlists/catalogue.json.gz',{signal:AbortSignal.timeout(12000)});

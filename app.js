@@ -57,7 +57,7 @@ function logo(c){
   return '<span class="logo">'+esc(label(c).slice(0,2).toUpperCase())+(c.logo?.startsWith('https://')?'<img loading="lazy" alt="" referrerpolicy="no-referrer" src="'+esc(c.logo)+'">':'')+'</span>';
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG'&&e.target.closest('.logo'))e.target.remove()},true);
-const newProfile=name=>({name,stars:[],history:[],lists:[],imports:[],alternates:{},saveHistory:true});
+const newProfile=name=>({name,stars:[],history:[],lists:[],imports:[],services:[],alternates:{},saveHistory:true});
 const config=read('config',null)||{theme:'dark',profiles:[firstProfile()],index:0,auto:oldState.autoNext!==false,quality:'auto',daily:false,kids:false};
 let profile=config.profiles[config.index];
 let globalKeys=[],edits=read('edits',{}),queue=[],health=read('health',{}),reminders=read('reminders',[]);
@@ -74,6 +74,8 @@ function rebuild(){
 function viewPrefs(){
   document.documentElement.dataset.theme=config.theme;
   $('avatar').textContent=profile.name.slice(0,1).toUpperCase();$('avatar').title=profile.name+' · Profiles';
+  document.querySelector('nav [data-go="movies"]').hidden=config.kids;
+  document.querySelector('nav [data-go="series"]').hidden=config.kids;
   document.querySelector('nav [data-go="admin"]').hidden=!authorised();accountButton();publishControls();
   document.querySelector('[data-do="import"]').hidden=config.kids;
 }
@@ -186,6 +188,7 @@ async function record(c,ok,detail,url){
   const recent=Object.entries(health);
   const cache=recent.length<=2000?health:Object.fromEntries(recent.sort((a,b)=>b[1].at-a[1].at).slice(0,2000));
   put('health',cache);list(false);
+  if(services.isShelf(scope))services.drawRows();
   if(scope==='admin')drawAdminRows();
 }
 function mediaEvent(phase,msg,p){
@@ -219,7 +222,7 @@ async function watch(c,play=true){
   const serial=++playSerial;
   player.stop();selected=c;ordered=linkList(c);
   $('player').className='player art '+art(c);feedback('');updateTitle();
-  if(scope!=='watch')go('watch');
+  if(scope!=='watch'&&play)go('watch');
   list(false);
   if(play&&innerWidth<970)$('player').scrollIntoView({block:'start',behavior:'smooth'});
   const r=health[c.key]||previousLinks.get(c.key);
@@ -425,7 +428,7 @@ async function runBatch(channels,addStar=false){
   }finally{
     checking=null;batch=null;$('saveNow').disabled=false;$('checking').hidden=true;
     drawAdminRows();list(false);updateTitle();
-    if(scope==='library')drawLibrary();if(scope==='guide')drawGuide();
+    if(scope==='library')drawLibrary();if(scope==='guide')drawGuide();if(services.isShelf(scope))services.drawRows();
     toast(signal.aborted?'Checks stopped.':addStar?(job.passed?'Saved to My Favourites.':'Playback unverified. No star added.'):job.passed+' of '+job.done+' passed in this browser.');
   }
 }
@@ -443,17 +446,19 @@ function toggleStar(c){
   if(profile.stars.includes(c.key))profile.stars=profile.stars.filter(k=>k!==c.key);
   else if(healthOf(c)==='working')profile.stars.unshift(c.key);
   else return runBatch([c],true);
-  save();updateTitle();list(false);if(scope==='library')drawLibrary();if(scope==='guide')drawGuide();
+  save();updateTitle();list(false);if(scope==='library')drawLibrary();if(scope==='guide')drawGuide();if(services.isShelf(scope))services.drawRows();
 }
 
 function drawLibrary(){
-  const tabs=[['stars','Favourites'],['history','Recently watched'],['lists','Playlists'],['imports','My streams']];
+  if(config.kids&&!['stars','history'].includes(libraryTab))libraryTab='stars';
+  const tabs=[['stars','Favourites'],['services','Services'],['history','Recently watched'],['lists','Playlists'],['imports','My streams']];
   const cta=config.kids?'':btn('sync','Private sync','','btn','refresh')+btn('newList','New playlist','','btn','plus')+btn('import','Add stream','','btn primary','link');
-  const rows=libraryTab==='imports'?profile.imports:(profile[libraryTab]||[]).map(k=>lookup.get(k));
+  const rows=libraryTab==='services'?[]:libraryTab==='imports'?profile.imports:(profile[libraryTab]||[]).map(k=>lookup.get(k));
   const lists=profile.lists.map((l,i)=>'<button class="panel collection" data-do="collection" data-id="'+i+'">'+icon('folder')+'<strong>'+esc(l.name)+'</strong><span>'+l.keys.filter(k=>visibleChannel(lookup.get(k))).length+' channels</span></button>').join('');
   $('page').innerHTML=pageHeader('Private profile','My Library','Saved for '+esc(profile.name)+' on this browser.',cta)+
     '<div class="tabs">'+switches(tabs.filter(([k])=>!config.kids||k==='stars'||k==='history'),'libraryTab',libraryTab)+'</div>'+
-    (libraryTab==='lists'?'<div class="collections">'+(lists||noResults('Create a playlist to organise your channels.'))+'</div>':
+    (libraryTab==='services'?'<div id="servicePanel">'+services.panel()+'</div>':
+    libraryTab==='lists'?'<div class="collections">'+(lists||noResults('Create a playlist to organise your channels.'))+'</div>':
     (libraryTab==='history'?'<div class="bar split">'+tick('historyOn','Remember verified playback',profile.saveHistory)+btn('clearHistory','Clear history','','textBtn')+'</div>':'')+
     '<div class="libraryRows">'+(rows.filter(visibleChannel).map(c=>'<div class="libRow">'+row(c)+(config.kids?'':btn(libraryTab==='imports'?'removeImport':'addToList',libraryTab==='imports'?'Remove':'Add to playlist',c.key,'textBtn'))+'</div>').join('')||noResults({history:'Play a channel for four seconds to show it here.',stars:'Star a working channel in Watch to save it here.',imports:'Add a stream URL or import a playlist to get started.'}[libraryTab]))+'</div>');
   if($('historyOn'))$('historyOn').onchange=e=>{profile.saveHistory=e.target.checked;save()};
@@ -479,6 +484,7 @@ function loadSource(){
     '<div id="singleField">'+field('Channel name','<input id="importName" maxlength="90" placeholder="My channel">')+'</div>'+
     '<div id="sourceData"></div><p class="note">Imported channels are private to this browser profile. Use authorised streams without embedded login details.</p>','Add to Library',async note=>{
       const kind=$('kind').value;
+      if((kind==='stream'||kind==='remote')&&services.offerHomepage($('url').value))return;
       let rows=[];
       if(kind==='stream'){
         const url=clean($('url').value);if(!url)throw Error('Enter a valid HTTP or HTTPS stream.');
@@ -516,6 +522,7 @@ function about(){
     '<div class="stack">'+[
       ['watch','Channel checks','Filter by language, category, country or recent playback.'],
       ['watch','Player','Play real feeds, switch quality, open VLC or try picture-in-picture.'],
+      ...(config.kids?[]:[['movies','Movies and TV Series','Add a streaming website to your browser profile or watch live channels.']]),
       ['guide','TV guide','Import a TV guide and set reminders on this device.'],
       ...(authorised()?[['admin','Admin','Check sources, review submissions and test replacements.']]:[]),
       ['library','My Library','Save private playlists, switch profiles and see recent channels.']
@@ -568,12 +575,14 @@ function settings(){
   $('auto').onchange=e=>{config.auto=e.target.checked;player.auto=config.auto;save()};
 }
 function go(view){
+  if(config.kids&&services.isShelf(view))return parental();
   if(view==='admin'&&!authorised())return config.kids?parental():account();
   closeModal();scope=view;$('watch').hidden=view!=='watch';$('page').hidden=view==='watch';
   for(const b of document.querySelectorAll('nav button')){
     if(b.dataset.go===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   }
   if(view==='admin'){drawAdmin();refreshQueue()}
+  else if(services.isShelf(view))services.draw();
   else if(view==='guide')drawGuide();
   else if(view==='library')drawLibrary();
   else{programmeCards();list(false)}
@@ -607,17 +616,17 @@ document.addEventListener('keydown',e=>{
   if(best){e.preventDefault();best.focus({preventScroll:true});best.scrollIntoView({block:'nearest',inline:'nearest'})}
 });
 
-const lockActions=new Set(['signSync','saveCloud','loadCloud','clearCloud','account','loadGuide','resetGuide','updateGlobal','import','adminTab','manage','publish','reject','replace','restore','batch','daily','alt','createProfile','rename','sync','importStars','newList','addToList','submit','collection','export','test']);
+const lockActions=new Set(['addService','chooseVip','removeService','moreShelf','signSync','saveCloud','loadCloud','clearCloud','account','loadGuide','resetGuide','updateGlobal','import','adminTab','manage','publish','reject','replace','restore','batch','daily','alt','createProfile','rename','sync','importStars','newList','addToList','submit','collection','export','test']);
 document.addEventListener('click',async e=>{
   const button=e.target.closest('button');
   if(!button||button.disabled)return;
   const {go:view,do:action,id}=button.dataset;
   if(!action&&!view)return;
-  if(view&&!directory.length)return toast('Loading channels…');
+  if(view&&!directory.length&&!services.isShelf(view)&&view!=='watch')return toast('Loading channels…');
   if(view)return go(view);
   if(config.kids&&lockActions.has(action))return parental();
   if(adminActions.has(action)&&!authorised())return toast('Administrator access required.');
-  if(!selected&&!['close','settings','about','refresh','account','signOut','checkRole','install'].includes(action))return toast('Loading the channel list…');
+  if(!selected&&!['addService','chooseVip','removeService','moreShelf','close','settings','about','refresh','account','signOut','checkRole','install'].includes(action))return toast('Loading the channel list…');
   const c=lookup.get(id);
   try{
     switch(action){
@@ -629,6 +638,10 @@ document.addEventListener('click',async e=>{
       case 'close':closeModal();break;
       case 'about':about();break;
       case 'install':installApp();break;
+      case 'addService':services.add();break;
+      case 'chooseVip':services.add(true);break;
+      case 'removeService':services.remove(id);break;
+      case 'moreShelf':services.more();break;
       case 'loadGuide':guideImport();break;
       case 'resetGuide':resetGuide();break;
       case 'sampleGuide':resetGuide(true);break;
@@ -732,4 +745,5 @@ setInterval(()=>{
   if(ready.length)toast((ready.every(r=>r.sample)?'Sample reminder · ':'Reminder · ')+ready.map(r=>r.title).join(', '));
   if(reminders.some(r=>r.start<=now)){reminders=reminders.filter(r=>r.start>now);put('reminders',reminders)}
 },60000);
+services.setup();
 boot();checkAccess();

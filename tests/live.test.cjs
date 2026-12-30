@@ -39,7 +39,7 @@ function fixture({admin=false,guest=false,expired=false}={}){
   });
   ctx.window=ctx;
   const run=s=>vm.runInContext(s,ctx);
-  for(const name of ['icons','media','catalogue','cloud','guide','app'])run(read(name+'.js').replace(/boot\(\);checkAccess\(\);\s*$/,''));
+  for(const name of ['icons','media','catalogue','cloud','guide','services','app'])run(read(name+'.js').replace(/boot\(\);checkAccess\(\);\s*$/,''));
   run('snapshot=['+JSON.stringify(fixtureChannel)+'];assemble()');
   const submit=()=>nodes.form.onsubmit({preventDefault(){}});
   return {run,requests,store,nodes,submit};
@@ -144,4 +144,74 @@ test('password recovery and authenticated responses stay outside the offline cac
   assert.ok(html.indexOf('reset-password.html')<html.indexOf('cloud-config.js'));
   assert.doesNotMatch(worker,/reset-password|cloud-config\.js/);assert.match(worker,/url.search\|\|url.hash/);
   assert.match(worker,/!FILES\.includes\(name\)/);
+});
+
+test('a new profile has no service links and the setup link waits for confirmation',async()=>{
+  const {run,requests,nodes,store,submit}=fixture({guest:true});
+  assert.doesNotMatch(run('services.panel()'),/href=|flixtor/i);
+  run("window.location={hash:'#add-flixtor-vip',pathname:'/openwave-tv/',search:''}; window.history={replaceState(){location.hash=''}};services.setup()");
+  assert.equal(run('location.hash'),'');
+  assert.equal(nodes.dialogTitle.textContent,'Add Flixtor VIP?');
+  assert.equal(run('profile.services.length'),0);
+  assert.equal(store.has('openwave_live_v2.config'),false);
+  await submit();
+  assert.deepEqual(JSON.parse(store.get('openwave_live_v2.config')).profiles[0].services,['flixtor.vip']);
+  assert.match(run('services.panel()'),/href="https:\/\/flixtor\.vip\/".+target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"/);
+  assert.equal(run('services.canOpen("flixtor.vip","https://flixtor.vip/")'),true);
+  assert.equal(run('services.canOpen("flixtor.vip","https://flixtor.vip.example.org/")'),false);
+  assert.equal(requests.length,0);
+});
+test('the Flixtor preset stays separate from private sync, channels, checks and global publishing',async()=>{
+  const {run,requests,submit}=fixture({admin:true});
+  const before=run('JSON.stringify([syncKeys(),health,profile.stars,directory,profile.imports,globalKeys,queue])');
+  run('go("series");services.add(true)');await submit();
+  assert.equal(run('JSON.stringify([syncKeys(),health,profile.stars,directory,profile.imports,globalKeys,queue])'),before);
+  run('go("movies")');assert.match(run('services.panel()'),/Open Flixtor VIP/);
+  run('libraryTab="services";go("library")');assert.match(run('services.panel()'),/Open Flixtor VIP/);
+  run('syncAction("saveCloud")');await submit();
+  assert.doesNotMatch(JSON.stringify(requests),/flixtor|services/i);
+  assert.deepEqual(JSON.parse(requests.at(-1).body),[{channel_key:fixtureChannel.key}]);
+});
+test('services are per profile, disabled in Kids mode, removable and never fetched',async()=>{
+  const {run,submit,requests}=fixture();
+  run('go("movies"); services.add(true)');await submit();
+  run('const original=profile; profile=newProfile("Other")');
+  assert.doesNotMatch(run('services.panel()'),/flixtor/i);
+  run('profile=original;config.kids=true;viewPrefs()');
+  assert.equal(run('services.panel()'),'');
+  assert.equal(run('services.canOpen("flixtor.vip","https://flixtor.vip/")'),false);
+  assert.equal(run('document.querySelector(\'nav [data-go="movies"]\').hidden'),true);
+  run('config.kids=false;services.remove("flixtor.vip")');
+  assert.equal(run('profile.services.length'),1);
+  await submit();
+  assert.equal(run('profile.services.length'),0);assert.equal(requests.length,0);
+});
+test('only plain website home domains are accepted, including after local storage changes',()=>{
+  const {run}=fixture();
+  assert.equal(run('services.domain("HTTPS://www.Flixtor.VIP/")'),'flixtor.vip');
+  for(const bad of ['javascript:alert(1)','http://example.org','https://user:pass@example.org','https://example.org/path','example.org?key=secret',
+    'example.org#login','example.org:999','127.0.0.1','example.local','example.org" onload="alert(1)','foo..com','example.org\\path','https://example.org//']){
+    assert.equal(run('services.domain('+JSON.stringify(bad)+')'),'',bad);
+  }
+  run('profile.services=["javascript:bad","https://user:pass@example.org","example.org?token=private"]');
+  assert.doesNotMatch(run('services.panel()'),/href=|javascript:|pass@|token=/i);
+});
+test('movie and series shelves separate real category metadata and exclude private sources',()=>{
+  const {run}=fixture();
+  run("const item={...selected,group:'Movies;Drama'}");
+  assert.equal(run('services.channelMatches(item,"movies")'),true);
+  assert.equal(run('services.channelMatches(item,"series")'),false);
+  assert.equal(run('services.channelMatches({...item,group:"Entertainment;Series"},"series")'),true);
+  assert.equal(run('services.channelMatches({...item,private:true},"movies")'),false);
+  run('go("series");selected=undefined;assemble()');
+  assert.equal(run('scope'),'series');
+});
+test('homepage import offers the shortcut without adding a stream or sending a network request',async()=>{
+  const {run,submit,requests}=fixture();
+  assert.equal(run('services.offerHomepage("https://flixtor.vip/")'),true);
+  await submit();
+  assert.equal(run('profile.imports.length'),1);
+  assert.equal(run('profile.services[0]'),'flixtor.vip');
+  assert.equal(run('services.offerHomepage("https://flixtor.vip.example.org/")'),false);
+  assert.equal(requests.length,0);
 });
